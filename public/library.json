@@ -93,6 +93,37 @@
         }
       ]
     },
+
+     {
+      "id": "panasonic-Aw-HE145",
+      "name": "Panasonic AW-HE145",
+      "category": "telecamere",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "sdi-out",
+          "label": "SDI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "lan",
+          "label": "LAN",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+
     {
       "id": "panasonic-Aw-UE40",
       "name": "Panasonic AW-UE40",
@@ -115,6 +146,8 @@
         }
       ]
     },
+
+
     {
       "id": "tebe-constellation-2me",
       "name": "Tebe - Constellation 2ME",
