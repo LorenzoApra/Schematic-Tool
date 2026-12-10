@@ -40,6 +40,28 @@ struct SmokeTests {
 
     @MainActor static func run(_ delegate: AppDelegate, directory: URL) async throws {
         try await ready(delegate)
+        _ = try await js(delegate, """
+            for (let i = 0; i < 100; i++) {
+                if (document.querySelector('[aria-label="Stato libreria condivisa"]')?.textContent.includes('aggiornata')) return true;
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+            throw new Error('Libreria condivisa non aggiornata');
+            """)
+        let cached = try String(contentsOf: delegate.libraryCacheURL, encoding: .utf8)
+        guard cached.contains("Camera sincronizzata") else { throw TestFailure("Cache nativa della libreria non salvata") }
+        delegate.fetchLibrary = { throw URLError(.notConnectedToInternet) }
+        delegate.webView.reload()
+        try await Task.sleep(nanoseconds: 600_000_000)
+        try await ready(delegate)
+        _ = try await js(delegate, """
+            for (let i = 0; i < 100; i++) {
+                const status = document.querySelector('[aria-label="Stato libreria condivisa"]')?.textContent;
+                if (status?.includes('offline') && document.querySelector('.library-panel').textContent.includes('Camera sincronizzata')) return true;
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+            throw new Error('La libreria aggiornata non funziona offline');
+            """)
+        print("✓ Aggiornamento libreria tramite bridge nativo e cache offline")
         let isOffline = try await js(delegate, """
             return location.origin === 'schematic://app'
                 && !document.querySelector('[aria-label="Scarica per Mac"]')
@@ -117,6 +139,11 @@ struct SmokeTests {
             webDirectory: Bundle.main.resourceURL!.appendingPathComponent("web"),
             projectURL: directory.appendingPathComponent("project.json"), showWindow: false
         )
+        delegate.fetchLibrary = {
+            let url = Bundle.main.resourceURL!.appendingPathComponent("web/library.json")
+            return try String(contentsOf: url, encoding: .utf8)
+                .replacingOccurrences(of: "Panasonic AW-UE40", with: "Camera sincronizzata")
+        }
         application.delegate = delegate
         var started = false
         delegate.onReady = {

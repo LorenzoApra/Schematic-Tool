@@ -18,6 +18,10 @@ Se il file salvato non è leggibile o non contiene un progetto valido, l’app m
 
 Se un’altra istanza dell’app o un programma esterno modifica il file durante l’uso, il salvataggio automatico si ferma per evitare di sovrascrivere quelle modifiche. Esporta una copia del lavoro corrente, poi riapri l’app per caricare il file aggiornato.
 
+## Libreria condivisa
+
+Dalla versione 0.2.0 il catalogo viene aggiornato automaticamente dallo stesso file GitHub usato dal sito. La copia inclusa nell’app e la cache su disco consentono di lavorare senza connessione. Le modifiche temporanee restano in `project.json`, separate da `library-cache.json`. [Dettagli della sincronizzazione](library.md).
+
 ## Compilazione su Mac
 
 Servono Node.js come per il progetto web e Xcode oppure i Command Line Tools (`xcode-select --install`). Non sono state aggiunte dipendenze npm.
@@ -37,7 +41,7 @@ Risultati:
 
 La compilazione usa `swiftc`, `lipo`, `codesign` e `ditto`, disponibili su macOS con gli strumenti di sviluppo. Per provare l’app: `open release/Schematic.app`.
 
-Il test nativo carica la build desktop in WKWebView con dati temporanei isolati: verifica avvio offline, salvataggio su disco, ripristino, protezione dei file danneggiati ed esportazioni JSON, PNG e PDF. I test Playwright della versione web verificano anche download disponibile, prima pubblicazione e recupero dagli errori di rete.
+Il test nativo carica la build desktop in WKWebView con dati temporanei isolati: verifica avvio offline, salvataggio su disco, ripristino, protezione dei file danneggiati, aggiornamento della libreria tramite bridge nativo, cache offline ed esportazioni JSON, PNG e PDF. I test Playwright della versione web verificano anche download disponibile, prima pubblicazione e recupero dagli errori di rete.
 
 ## Download dal sito e pubblicazione
 
@@ -48,11 +52,11 @@ Il workflow `.github/workflows/release-macos.yml` compila e collauda il pacchett
 - **Run workflow** crea un artifact scaricabile da GitHub Actions, senza pubblicare una release.
 - Un tag `v` seguito dalla versione esatta di `package.json` pubblica il ZIP in GitHub Releases e lo rende disponibile al pulsante sul sito.
 
-Esempio per la versione iniziale, dopo aver committato e inviato le modifiche:
+Esempio per la versione corrente, dopo aver committato e inviato le modifiche:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 La pubblicazione del sito resta affidata al workflow GitHub Pages esistente, con push su `master`. Non serve includere il ZIP nel sito o nel repository.

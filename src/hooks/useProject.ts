@@ -1,6 +1,15 @@
-import { useEffect, useReducer, useState } from 'react'
-import { loadProject, type ProjectState } from '../lib/project'
+import { useCallback, useEffect, useReducer, useState } from 'react'
+import {
+  loadProject,
+  type LibrarySnapshot,
+  type ProjectState,
+} from '../lib/project'
 import { saveStoredProject } from '../lib/storage'
+import {
+  applySharedLibrary,
+  getSharedLibrary,
+  refreshSharedLibrary,
+} from '../lib/library'
 
 interface History {
   past: ProjectState[]
@@ -15,8 +24,19 @@ type Action =
       group?: string
     }
   | { type: 'undo' | 'redo' | 'end-group' }
+  | { type: 'library'; library: LibrarySnapshot }
 
 function reducer(history: History, action: Action): History {
+  if (action.type === 'library') {
+    const sync = (state: ProjectState) =>
+      applySharedLibrary(state, action.library)
+    return {
+      ...history,
+      past: history.past.map(sync),
+      present: sync(history.present),
+      future: history.future.map(sync),
+    }
+  }
   if (action.type === 'end-group') return { ...history, group: undefined }
   if (action.type === 'undo') {
     if (!history.past.length) return history
@@ -51,10 +71,36 @@ function reducer(history: History, action: Action): History {
 export function useProject() {
   const [history, dispatch] = useReducer(reducer, undefined, () => ({
     past: [],
-    present: loadProject(),
+    present: applySharedLibrary(loadProject(), getSharedLibrary()),
     future: [],
   }))
   const state = history.present
+  const [libraryStatus, setLibraryStatus] = useState<
+    'checking' | 'updated' | 'offline'
+  >('checking')
+  const refreshLibrary = useCallback(async () => {
+    setLibraryStatus('checking')
+    try {
+      const library = await refreshSharedLibrary()
+      dispatch({ type: 'library', library })
+      setLibraryStatus('updated')
+    } catch {
+      setLibraryStatus('offline')
+    }
+  }, [])
+  useEffect(() => {
+    const refresh = () => {
+      void refreshLibrary()
+    }
+    const initial = window.setTimeout(refresh, 0)
+    const interval = window.setInterval(refresh, 5 * 60_000)
+    window.addEventListener('online', refresh)
+    return () => {
+      window.clearTimeout(initial)
+      window.clearInterval(interval)
+      window.removeEventListener('online', refresh)
+    }
+  }, [refreshLibrary])
   const [saved, setSaved] = useState<{ state: ProjectState; error: boolean }>({
     state,
     error: false,
@@ -83,6 +129,8 @@ export function useProject() {
 
   return {
     state,
+    libraryStatus,
+    refreshLibrary,
     update: (update: (state: ProjectState) => ProjectState, group?: string) =>
       dispatch({ type: 'update', update, group }),
     undo: () => dispatch({ type: 'undo' }),

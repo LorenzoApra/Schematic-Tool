@@ -32,7 +32,7 @@ Per compilare l’app servono anche Xcode o i Command Line Tools. [Istruzioni e 
 - Node.js **20.19+ nella serie 20, oppure 22.12+**. Consigliato Node 22 LTS o successivo.
 - npm incluso con Node.js.
 - macOS o Windows compatibile con la versione Node scelta; le versioni Linux supportate da Node funzionano con gli stessi comandi npm.
-- Internet necessario per installare le dipendenze e i browser di test. L’app non richiede servizi remoti durante l’uso.
+- Internet necessario per installare le dipendenze e i browser di test. L’editor funziona senza servizi remoti; la connessione permette l’aggiornamento automatico della [libreria condivisa](library.md).
 
 ```sh
 npm ci

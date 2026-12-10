@@ -17,11 +17,15 @@ import type {
 
 export { STORAGE_KEY } from './storage'
 const CONSTELLATION_DEVICE_ID = 'tebe-constellation-2me'
-export interface ProjectState {
-  projectTitle: string
-  projectDescription: string
+export interface LibrarySnapshot {
   categories: DeviceCategory[]
   deviceList: DeviceDefinition[]
+}
+export interface ProjectState extends LibrarySnapshot {
+  projectTitle: string
+  projectDescription: string
+  // Shared baseline used to distinguish catalog updates from project edits.
+  library?: LibrarySnapshot
   nodes: NodeInstance[]
   connections: Connection[]
 }
@@ -365,6 +369,11 @@ export function parseProject(value: unknown): ProjectState | null {
   )
     return null
   if (!unique(state.connections.map((c) => c.id as string))) return null
+  const library =
+    state.library === undefined
+      ? undefined
+      : parseLibrarySnapshot(state.library)
+  if (state.library !== undefined && !library) return null
   const project: ProjectState = {
     projectTitle:
       typeof state.projectTitle === 'string'
@@ -376,6 +385,7 @@ export function parseProject(value: unknown): ProjectState | null {
         : '',
     categories,
     deviceList,
+    ...(library ? { library } : {}),
     nodes,
     connections: normalizeConnections(
       state.connections as Connection[],
@@ -387,12 +397,29 @@ export function parseProject(value: unknown): ProjectState | null {
   return { ...project, connections: cleanConnections(project) }
 }
 
-export function createDefaultProject(): ProjectState {
+export function parseLibrarySnapshot(value: unknown): LibrarySnapshot | null {
+  if (!record(value)) return null
+  const parsed = parseProject({
+    categories: value.categories,
+    deviceList: value.deviceList,
+    nodes: [],
+    connections: [],
+  })
+  return parsed
+    ? { categories: parsed.categories, deviceList: parsed.deviceList }
+    : null
+}
+
+export function createDefaultProject(library?: LibrarySnapshot): ProjectState {
+  const snapshot = structuredClone({
+    categories: library?.categories ?? deviceCategories,
+    deviceList: library?.deviceList ?? normalizeDeviceList(devices),
+  })
   return {
     projectTitle: 'Progetto senza titolo',
     projectDescription: '',
-    categories: deviceCategories,
-    deviceList: normalizeDeviceList(devices),
+    ...snapshot,
+    library: structuredClone(snapshot),
     nodes: [],
     connections: [],
   }

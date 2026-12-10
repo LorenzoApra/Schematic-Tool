@@ -1,4 +1,10 @@
+import catalog from '../../public/library.json' with { type: 'json' }
+import { LIBRARY_URL } from '../../src/lib/library'
 import { test, expect } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => {
+  await page.route(LIBRARY_URL, (route) => route.fulfill({ json: catalog }))
+})
 
 const api =
   'https://api.github.com/repos/LorenzoApra/Schematic-Tool/releases/latest'

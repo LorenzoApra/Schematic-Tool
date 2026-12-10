@@ -2,7 +2,7 @@ import Cocoa
 import UniformTypeIdentifiers
 import WebKit
 
-// Serve only bundled assets under a stable origin. No server or network is needed.
+// Serve the editor from bundled assets under a stable origin, including offline.
 final class AssetSchemeHandler: NSObject, WKURLSchemeHandler {
     let directory: URL
 
@@ -65,6 +65,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
     // Integration tests inject isolated files and avoid system panels.
     var onReady: (() -> Void)?
     var chooseDownloadDestination: ((String, @escaping (URL?) -> Void) -> Void)?
+    // Fixed upstream endpoint; JavaScript cannot request arbitrary network URLs.
+    var fetchLibrary: () async throws -> String = {
+        let url = URL(string: "https://raw.githubusercontent.com/LorenzoApra/Schematic-Tool/master/public/library.json")!
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200,
+              data.count <= 5 * 1024 * 1024, let value = String(data: data, encoding: .utf8) else {
+            throw URLError(.badServerResponse)
+        }
+        return value
+    }
+
+    var libraryCacheURL: URL {
+        projectURL.deletingLastPathComponent().appendingPathComponent("library-cache.json")
+    }
 
     init(webDirectory: URL? = nil, projectURL: URL? = nil, showWindow: Bool = true) {
         self.webDirectory = webDirectory
@@ -82,6 +97,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         )
         configuration.userContentController.addScriptMessageHandler(
             self, contentWorld: .page, name: "projectStorage"
+        )
+        configuration.userContentController.addScriptMessageHandler(
+            self, contentWorld: .page, name: "librarySync"
         )
         configuration.websiteDataStore = .default()
         webView = WKWebView(frame: .zero, configuration: configuration)
@@ -178,6 +196,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             replyHandler(nil, "Richiesta non autorizzata")
             return
         }
+        if message.name == "librarySync" {
+            handleLibrary(action: action, body: body, replyHandler: replyHandler)
+            return
+        }
         do {
             switch action {
             case "load":
@@ -229,6 +251,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         } catch {
             replyHandler(nil, error.localizedDescription)
         }
+    }
+
+    private func handleLibrary(action: String, body: [String: Any],
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        if action == "fetch" {
+            Task { @MainActor in
+                do { replyHandler(try await fetchLibrary(), nil) }
+                catch { replyHandler(nil, error.localizedDescription) }
+            }
+            return
+        }
+        do {
+            switch action {
+            case "load":
+                let value = FileManager.default.fileExists(atPath: libraryCacheURL.path)
+                    ? try String(contentsOf: libraryCacheURL, encoding: .utf8) : nil
+                replyHandler(value, nil)
+            case "save":
+                guard let value = body["value"] as? String,
+                      value.utf8.count <= 5 * 1024 * 1024 else {
+                    replyHandler(nil, "Libreria non valida")
+                    return
+                }
+                let data = Data(value.utf8)
+                _ = try JSONSerialization.jsonObject(with: data)
+                try FileManager.default.createDirectory(
+                    at: libraryCacheURL.deletingLastPathComponent(), withIntermediateDirectories: true
+                )
+                try data.write(to: libraryCacheURL, options: .atomic)
+                replyHandler(nil, nil)
+            default:
+                replyHandler(nil, "Operazione non supportata")
+            }
+        } catch { replyHandler(nil, error.localizedDescription) }
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,

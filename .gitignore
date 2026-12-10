@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.vite/
 dist-desktop/
 release/
 *.local
@@ -29,3 +30,4 @@ release/
 .dev-server*.pid
 test-results/
 playwright-report/
+*.tsbuildinfo

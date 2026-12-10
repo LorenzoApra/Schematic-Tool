@@ -19,6 +19,8 @@ interface DeviceLibraryProps {
   onClose: () => void
   categories: DeviceCategory[]
   devices: DeviceDefinition[]
+  syncStatus: 'checking' | 'updated' | 'offline'
+  onRefreshLibrary: () => void
   onAddDevice: (deviceId: string) => void
   onCreateCategory: (label: string) => boolean
   onCreateDevice: (name: string, categoryId: string) => boolean
@@ -77,6 +79,8 @@ export function DeviceLibrary({
   onClose,
   categories,
   devices,
+  syncStatus,
+  onRefreshLibrary,
   onAddDevice,
   onCreateCategory,
   onCreateDevice,
@@ -330,6 +334,13 @@ export function DeviceLibrary({
       ) : null}
 
       <div className="library-footer">
+        <p role="status" aria-label="Stato libreria condivisa">
+          {syncStatus === 'checking'
+            ? 'Aggiornamento libreria…'
+            : syncStatus === 'updated'
+              ? 'Libreria condivisa aggiornata'
+              : 'Libreria offline · ultima copia disponibile'}
+        </p>
         <p>
           Fai clic per aggiungere.
           <br />
@@ -353,9 +364,25 @@ export function DeviceLibrary({
           <div className="library-manager">
             <div className="manager-reset-panel">
               <div>
-                <strong>Libreria iniziale</strong>
+                <strong>Libreria condivisa</strong>
                 <small>
-                  Ripristina i dispositivi iniziali e svuota lo schema. Puoi
+                  Si aggiorna automaticamente da GitHub. Le modifiche fatte qui
+                  valgono per questo progetto e sono incluse nel file esportato.
+                </small>
+              </div>
+              <button
+                type="button"
+                onClick={onRefreshLibrary}
+                disabled={syncStatus === 'checking'}
+              >
+                Aggiorna libreria
+              </button>
+            </div>
+            <div className="manager-reset-panel">
+              <div>
+                <strong>Ripristina dal catalogo condiviso</strong>
+                <small>
+                  Rimuove le modifiche del progetto e svuota lo schema. Puoi
                   annullare l’operazione.
                 </small>
               </div>

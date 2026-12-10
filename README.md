@@ -1,6 +1,6 @@
 # Schematic
 
-Uno spazio di lavoro per progettare i flussi audio, video, rete e luci delle regie per eventi live. Ispirato al flusso di lavoro di [H2R Gear](https://h2rgear.com), con una propria interfaccia e una libreria locale modificabile.
+Uno spazio di lavoro per progettare i flussi audio, video, rete e luci delle regie per eventi live. Ispirato al flusso di lavoro di [H2R Gear](https://h2rgear.com), con una propria interfaccia e una libreria condivisa su GitHub e personalizzabile nel progetto.
 
 [Apri l’app su GitHub Pages](https://lorenzoapra.github.io/Schematic-Tool/)
 
@@ -29,6 +29,12 @@ Per fare zoom sullo schema puoi pizzicare con due dita sul trackpad, oppure tene
 | Elimina il dispositivo o cavo selezionato        | Delete / Backspace                 |
 | Annulla collegamento e selezione                 | Esc                                |
 | Sposta dispositivo dall’intestazione focalizzata | Frecce; Shift per passi più grandi |
+
+## Libreria condivisa su GitHub
+
+Il catalogo centrale è [public/library.json](public/library.json). Modifica questo file sul ramo `master` per aggiornare automaticamente Web e app Mac 0.2.0 o successiva. Entrambe controllano gli aggiornamenti all’avvio, ogni cinque minuti e quando torna la connessione; senza Internet usano l’ultima copia valida.
+
+Le modifiche fatte da **Gestisci libreria** restano nel progetto, vengono salvate ed esportate nel JSON e prevalgono sugli aggiornamenti centrali. Le definizioni necessarie ai cavi esistenti sono conservate. [Formato, aggiornamenti e personalizzazioni](docs/library.md).
 
 ## App per macOS
 
@@ -83,6 +89,10 @@ npm run preview
 
 L’anteprima compilata è su [http://127.0.0.1:4173/Schematic-Tool/](http://127.0.0.1:4173/Schematic-Tool/). Il percorso `/Schematic-Tool/` serve per GitHub Pages; lo sviluppo usa `/`.
 
+## Pulizia locale
+
+`npm run clean` rimuove cache Vite, build intermedie, risultati dei test e file temporanei di un server non attivo. Conserva dipendenze installate, sorgenti e pacchetto Mac in `release/`. I dati dei progetti sono salvati fuori dalle cartelle di build. Nessun file generato deve essere aggiunto al repository.
+
 ## Struttura
 
 - `src/components`: interfaccia, schema, gestione libreria e documentazione operativa.
@@ -90,7 +100,9 @@ L’anteprima compilata è su [http://127.0.0.1:4173/Schematic-Tool/](http://127
 - `src/lib/project.ts`: formato progetto, validazione dei file e migrazioni precedenti.
 - `src/lib/layout.ts` e `routing.ts`: disposizione per flusso e ricerca dei percorsi dei cavi.
 - `src/lib/export.ts`: esportazioni caricate solo quando richieste.
-- `src/data`: catalogo dispositivi, connettori e colori.
+- `public/library.json`: catalogo centrale dispositivi e categorie per Web e Mac.
+- `src/lib/library.ts`: aggiornamento automatico, cache e personalizzazioni del progetto.
+- `src/data`: accesso al catalogo incluso, connettori e colori.
 - `tests`: verifiche della logica e prove su Chromium, Firefox e WebKit.
 - `macos`: app Swift, salvataggio su disco, finestre file e icona macOS.
 - `scripts/build-macos.mjs`: compilazione dell’app universale e creazione dello ZIP.

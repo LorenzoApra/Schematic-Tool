@@ -1,0 +1,3826 @@
+{
+  "format": "schematic-device-library",
+  "version": 1,
+  "categories": [
+    {
+      "id": "telecamere",
+      "label": "Telecamere"
+    },
+    {
+      "id": "switch-camere",
+      "label": "Switch Camere"
+    },
+    {
+      "id": "convertitori-video",
+      "label": "Convertitori Video"
+    },
+    {
+      "id": "media-server",
+      "label": "Media Server"
+    },
+    {
+      "id": "pc-portatili",
+      "label": "PC Portatili"
+    },
+    {
+      "id": "monitor-video",
+      "label": "Monitor Video"
+    },
+    {
+      "id": "mixer-grafici",
+      "label": "Mixer Grafici"
+    },
+    {
+      "id": "mixer-audio",
+      "label": "Mixer Audio"
+    },
+    {
+      "id": "mixer-luci",
+      "label": "Mixer Luci"
+    },
+    {
+      "id": "switch-rete",
+      "label": "Switch Rete"
+    },
+    {
+      "id": "controller-ptz",
+      "label": "Controller PTZ"
+    },
+    {
+      "id": "sending-card",
+      "label": "Sending Card"
+    },
+    {
+      "id": "pa",
+      "label": "PA"
+    },
+    {
+      "id": "dsp",
+      "label": "DSP"
+    },
+    {
+      "id": "stage-box",
+      "label": "Stage Box"
+    }
+  ],
+  "deviceList": [
+    {
+      "id": "panasonic-Aw-UE80",
+      "name": "Panasonic AW-UE80",
+      "category": "telecamere",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "sdi-out",
+          "label": "SDI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "lan",
+          "label": "LAN",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "panasonic-Aw-UE40",
+      "name": "Panasonic AW-UE40",
+      "category": "telecamere",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "lan",
+          "label": "LAN",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "tebe-constellation-2me",
+      "name": "Tebe - Constellation 2ME",
+      "category": "switch-camere",
+      "inputs": [
+        {
+          "id": "sdi-in-1",
+          "label": "SDI In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-2",
+          "label": "SDI In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-3",
+          "label": "SDI In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-4",
+          "label": "SDI In 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-5",
+          "label": "SDI In 5",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-6",
+          "label": "SDI In 6",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-7",
+          "label": "SDI In 7",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-8",
+          "label": "SDI In 8",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-9",
+          "label": "SDI In 9",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-10",
+          "label": "SDI In 10",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-11",
+          "label": "SDI In 11",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-12",
+          "label": "SDI In 12",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-13",
+          "label": "SDI In 13",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-14",
+          "label": "SDI In 14",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-15",
+          "label": "SDI In 15",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-16",
+          "label": "SDI In 16",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-in-sdi-1",
+          "label": "BD In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-in-sdi-2",
+          "label": "BD In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-in-sdi-3",
+          "label": "BD In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-in-sdi-4",
+          "label": "BD In 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-in-hdmi-1",
+          "label": "BD In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "bd-in-hdmi-2",
+          "label": "BD In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "bd-in-hdmi-3",
+          "label": "BD In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "opt-in-1",
+          "label": "Opt In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-in-2",
+          "label": "Opt In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-in-3",
+          "label": "Opt In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-in-4",
+          "label": "Opt In 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "optical-1",
+          "label": "Optical 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "optical-2",
+          "label": "Optical 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "optical-3",
+          "label": "Optical 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "optical-4",
+          "label": "Optical 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdi-out-1",
+          "label": "SDI Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-2",
+          "label": "SDI Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-3",
+          "label": "SDI Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-4",
+          "label": "SDI Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-5",
+          "label": "SDI Out 5",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-6",
+          "label": "SDI Out 6",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-7",
+          "label": "SDI Out 7",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-8",
+          "label": "SDI Out 8",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-9",
+          "label": "SDI Out 9",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-10",
+          "label": "SDI Out 10",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-11",
+          "label": "SDI Out 11",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-12",
+          "label": "SDI Out 12",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "monitor-out-1",
+          "label": "Monitor Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "monitor-out-2",
+          "label": "Monitor Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "bd-out-sdi-1",
+          "label": "BD Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-out-sdi-2",
+          "label": "BD Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-out-sdi-3",
+          "label": "BD Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "bd-out-hdmi-1",
+          "label": "BD Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "bd-out-hdmi-2",
+          "label": "BD Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "bd-out-hdmi-3",
+          "label": "BD Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "bd-out-hdmi-4",
+          "label": "BD Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "opt-out-1",
+          "label": "Opt Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-out-2",
+          "label": "Opt Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-out-3",
+          "label": "Opt Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-out-4",
+          "label": "Opt Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "optical-1",
+          "label": "Optical 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "optical-2",
+          "label": "Optical 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "optical-3",
+          "label": "Optical 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "optical-4",
+          "label": "Optical 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        },
+        {
+          "id": "controllo",
+          "label": "LAN Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "network",
+          "label": "Network",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "bmd-optical-converter",
+      "name": "BMD Optical Converter",
+      "category": "convertitori-video",
+      "inputs": [
+        {
+          "id": "sdi-in",
+          "label": "SDI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "optica-in",
+          "label": "Optical In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdi-out",
+          "label": "SDI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "optica-out",
+          "label": "Optical Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        }
+      ]
+    },
+    {
+      "id": "hdmi-sdi-converter",
+      "name": "HDMI --> SDI Converter",
+      "category": "convertitori-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdi-out-1",
+          "label": "sdi-out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-2",
+          "label": "sdi-out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ]
+    },
+    {
+      "id": "sdi-hdmi-converter",
+      "name": "SDI --> HDMI Converter",
+      "category": "convertitori-video",
+      "inputs": [
+        {
+          "id": "sdi-in",
+          "label": "SDI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "sdi-loop",
+          "label": "SDI Loop",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ]
+    },
+    {
+      "id": "bmd-bidirectional",
+      "name": "BMD Bidirectional",
+      "category": "convertitori-video",
+      "inputs": [
+        {
+          "id": "sdi-in",
+          "label": "SDI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "sdi-out",
+          "label": "SDI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-hdmi-converter",
+      "name": "USB-C --> HDMI Converter",
+      "category": "convertitori-video",
+      "inputs": [
+        {
+          "id": "usb-c",
+          "label": "USB-C",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Thunderbolt"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ]
+    },
+    {
+      "id": "displayport-hdmi-converter",
+      "name": "DisplayPort --> HDMI Converter",
+      "category": "convertitori-video",
+      "inputs": [
+        {
+          "id": "displayport",
+          "label": "DisplayPort",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ]
+    },
+    {
+      "id": "media-server-msi",
+      "name": "MSI Media Server",
+      "category": "media-server",
+      "inputs": [
+        {
+          "id": "sdi-in-1",
+          "label": "SDI in 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-2",
+          "label": "SDI in 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-3",
+          "label": "SDI in 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-4",
+          "label": "SDI in 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "displayport-out-1",
+          "label": "DisplayPort Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-out-2",
+          "label": "DisplayPort Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-out-3",
+          "label": "DisplayPort Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-out-4",
+          "label": "DisplayPort Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        }
+      ]
+    },
+    {
+      "id": "media-server-lenovo",
+      "name": "Lenovo Media Server",
+      "category": "media-server",
+      "inputs": [
+        {
+          "id": "sdi-in-1",
+          "label": "SDI in 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-2",
+          "label": "SDI in 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-3",
+          "label": "SDI in 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-4",
+          "label": "SDI in 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "displayport-out-1",
+          "label": "DisplayPort Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-out-2",
+          "label": "DisplayPort Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-out-3",
+          "label": "DisplayPort Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "usb-c",
+          "label": "USB-C",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Thunderbolt"
+        }
+      ]
+    },
+    {
+      "id": "pc-initia",
+      "name": "PC Initia",
+      "category": "pc-portatili",
+      "inputs": [
+        {
+          "id": "lan",
+          "label": "LAN",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "usb-c",
+          "label": "USB-C",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Thunderbolt"
+        },
+        {
+          "id": "Minijack",
+          "label": "Minijack",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "Minijack"
+        }
+      ]
+    },
+    {
+      "id": "pc-hp-255-g8",
+      "name": "PC HP 255 G8",
+      "category": "pc-portatili",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "Minijack",
+          "label": "Minijack",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "Minijack"
+        }
+      ]
+    },
+    {
+      "id": "pc-hp-zbook-fury-16",
+      "name": "PC HP ZBook Fury 16",
+      "category": "pc-portatili",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "mini-dp",
+          "label": "mini DisplayPort",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "Thunderbolt"
+        },
+        {
+          "id": "Minijack",
+          "label": "Minijack",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "Minijack"
+        }
+      ]
+    },
+    {
+      "id": "monitor-19",
+      "name": "monitor 19\"",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "monitor-24",
+      "name": "monitor 24\"",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "monitor-32",
+      "name": "monitor 32\"",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "monitor-55",
+      "name": "monitor 55\"",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "monitor-65",
+      "name": "monitor 65\"",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "monitor-75",
+      "name": "monitor 75\"",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "BMD-Smartwiew-4K",
+      "name": "Multiview Monitor",
+      "category": "monitor-video",
+      "inputs": [
+        {
+          "id": "sdi-in-1",
+          "label": "SDI in 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-2",
+          "label": "SDI in 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "opt-in",
+          "label": "OPT In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "Optical Video"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "loop-out",
+          "label": "SDI Loop Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ]
+    },
+    {
+      "id": "MCTRL-4K",
+      "name": "MCTRL 4K",
+      "category": "sending-card",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "dp-in",
+          "label": "DisplayPort In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "lan-control",
+          "label": "LAN Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "MCTRL-660Pro",
+      "name": "MCTRL 660 Pro",
+      "category": "sending-card",
+      "inputs": [
+        {
+          "id": "hdmi-in",
+          "label": "HDMI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "sdi-in",
+          "label": "SDI In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "lan-control",
+          "label": "LAN Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "coex-mx-30",
+      "name": "Coex Mx 30",
+      "category": "sending-card",
+      "inputs": [
+        {
+          "id": "hdmi-in-1",
+          "label": "HDMI in 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-2",
+          "label": "HDMI in 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "sdi-in-1",
+          "label": "SDI in 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-2",
+          "label": "SDI in 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "dp-in",
+          "label": "DisplayPort In",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "lan-control",
+          "label": "LAN Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "hdmi-loop-1",
+          "label": "HDMI Loop 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-loop-2",
+          "label": "HDMI Loop 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "sdi-loop-1",
+          "label": "SDI Loop 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-loop-2",
+          "label": "SDI Loop 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        }
+      ]
+    },
+    {
+      "id": "mikrotik-24p-poe",
+      "name": "Mikrotik 24p PoE",
+      "category": "switch-rete",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "lan-1",
+          "label": "LAN 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-2",
+          "label": "LAN 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-3",
+          "label": "LAN 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-4",
+          "label": "LAN 4",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-5",
+          "label": "LAN 5",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-6",
+          "label": "LAN 6",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-7",
+          "label": "LAN 7",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-8",
+          "label": "LAN 8",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-9",
+          "label": "LAN 9",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-10",
+          "label": "LAN 10",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-11",
+          "label": "LAN 11",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-12",
+          "label": "LAN 12",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-13",
+          "label": "LAN 13",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-14",
+          "label": "LAN 14",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-15",
+          "label": "LAN 15",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-16",
+          "label": "LAN 16",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-17",
+          "label": "LAN 17",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-18",
+          "label": "LAN 18",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-19",
+          "label": "LAN 19",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-20",
+          "label": "LAN 20",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-21",
+          "label": "LAN 21",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-22",
+          "label": "LAN 22",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-23",
+          "label": "LAN 23",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-24",
+          "label": "LAN 24",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "sfp-1",
+          "label": "SFP 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        },
+        {
+          "id": "sfp-2",
+          "label": "SFP 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        },
+        {
+          "id": "sfp-3",
+          "label": "SFP 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        },
+        {
+          "id": "sfp-4",
+          "label": "SFP 4",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        }
+      ]
+    },
+    {
+      "id": "mikrotik-8p-poe",
+      "name": "Mikrotik 8p PoE",
+      "category": "switch-rete",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "lan-1",
+          "label": "LAN 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-2",
+          "label": "LAN 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-3",
+          "label": "LAN 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-4",
+          "label": "LAN 4",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-5",
+          "label": "LAN 5",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-6",
+          "label": "LAN 6",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-7",
+          "label": "LAN 7",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-8",
+          "label": "LAN 8",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "sfp-1",
+          "label": "SFP 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        },
+        {
+          "id": "sfp-2",
+          "label": "SFP 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        },
+        {
+          "id": "sfp-3",
+          "label": "SFP 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        },
+        {
+          "id": "sfp-4",
+          "label": "SFP 4",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "SFP"
+        }
+      ]
+    },
+    {
+      "id": "switch-greengo-5p",
+      "name": "Switch Greengo 5p",
+      "category": "switch-rete",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "lan-1",
+          "label": "LAN 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-2",
+          "label": "LAN 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-3",
+          "label": "LAN 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "lan-4",
+          "label": "LAN 4",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "Lan5",
+          "label": "Lan 5",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "Panasonic AW-RP60",
+      "name": "Panasonic AW-RP60",
+      "category": "controller-ptz",
+      "inputs": [
+        {
+          "id": "lan",
+          "label": "LAN Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "pixelhue-p80",
+      "name": "PixelHue P80",
+      "category": "mixer-grafici",
+      "inputs": [
+        {
+          "id": "sdi-in-1",
+          "label": "SDI In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-2",
+          "label": "SDI In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-3",
+          "label": "SDI In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-in-4",
+          "label": "SDI In 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "hdmi-in-1",
+          "label": "Hdmi In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-2",
+          "label": "Hdmi In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-3",
+          "label": "Hdmi In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-4",
+          "label": "Hdmi In 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-5",
+          "label": "Hdmi In 5",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-6",
+          "label": "Hdmi In 6",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-7",
+          "label": "Hdmi In 7",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-8",
+          "label": "Hdmi In 8",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-9",
+          "label": "Hdmi In 9",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-10",
+          "label": "Hdmi In 10",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-11",
+          "label": "Hdmi In 11",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "hdmi-in-12",
+          "label": "Hdmi In 12",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "displayport-in-1",
+          "label": "DisplayPort In 1",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-in-2",
+          "label": "DisplayPort In 2",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-in-3",
+          "label": "DisplayPort In 3",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-in-4",
+          "label": "DisplayPort In 4",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-in-5",
+          "label": "DisplayPort In 5",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        },
+        {
+          "id": "displayport-in-6",
+          "label": "DisplayPort In 6",
+          "kind": "input",
+          "connectorCategory": "video",
+          "connectorType": "DisplayPort"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "main-out-1",
+          "label": "Main Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-2",
+          "label": "Main Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-3",
+          "label": "Main Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-4",
+          "label": "Main Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-5",
+          "label": "Main Out 5",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-6",
+          "label": "Main Out 6",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-7",
+          "label": "Main Out 7",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "main-out-8",
+          "label": "Main Out 8",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "flex-out-1",
+          "label": "Flex Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "flex-out-2",
+          "label": "Flex Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "flex-out-3",
+          "label": "Flex Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "flex-out-4",
+          "label": "Flex Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "sdi-out-1",
+          "label": "SDI Out 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-2",
+          "label": "SDI Out 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-3",
+          "label": "SDI Out 3",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "sdi-out-4",
+          "label": "SDI Out 4",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "mvr-1",
+          "label": "MVR 1",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "mvr-2",
+          "label": "MVR 2",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        {
+          "id": "controllo-1",
+          "label": "Controllo 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "controllo-2",
+          "label": "Controllo 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "dante-primary",
+          "label": "Dante Primary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "dante-secondary",
+          "label": "Dante Secondary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "Yamaha-CL5",
+      "name": "Yamaha CL5",
+      "category": "mixer-audio",
+      "inputs": [
+        {
+          "id": "omni-in-1",
+          "label": "OMNI In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-2",
+          "label": "OMNI In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-3",
+          "label": "OMNI In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-4",
+          "label": "OMNI In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-5",
+          "label": "OMNI In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-6",
+          "label": "OMNI In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-7",
+          "label": "OMNI In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-in-8",
+          "label": "OMNI In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "dante-primary",
+          "label": "Dante Primary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "dante-secondary",
+          "label": "Dante Secondary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "omni-out-1",
+          "label": "OMNI Out 1",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-2",
+          "label": "OMNI Out 2",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-3",
+          "label": "OMNI Out 3",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-4",
+          "label": "OMNI Out 4",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-5",
+          "label": "OMNI Out 5",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-6",
+          "label": "OMNI Out 6",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-7",
+          "label": "OMNI Out 7",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "omni-out-8",
+          "label": "OMNI Out 8",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        }
+      ]
+    },
+    {
+      "id": "rio1608-d2",
+      "name": "RIO 1608-D2",
+      "category": "stage-box",
+      "inputs": [
+        {
+          "id": "xlr-in-1",
+          "label": "XLR In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-2",
+          "label": "XLR In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-3",
+          "label": "XLR In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-4",
+          "label": "XLR In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-5",
+          "label": "XLR In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-6",
+          "label": "XLR In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-7",
+          "label": "XLR In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-8",
+          "label": "XLR In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-9",
+          "label": "XLR In 9",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-10",
+          "label": "XLR In 10",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-11",
+          "label": "XLR In 11",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-12",
+          "label": "XLR In 12",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-13",
+          "label": "XLR In 13",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-14",
+          "label": "XLR In 14",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-15",
+          "label": "XLR In 15",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-16",
+          "label": "XLR In 16",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "xlr-out-1",
+          "label": "XLR Out 1",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-2",
+          "label": "XLR Out 2",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-3",
+          "label": "XLR Out 3",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-4",
+          "label": "XLR Out 4",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-5",
+          "label": "XLR Out 5",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-6",
+          "label": "XLR Out 6",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-7",
+          "label": "XLR Out 7",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-8",
+          "label": "XLR Out 8",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "dante-primary",
+          "label": "Dante Primary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "dante-secondary",
+          "label": "Dante Secondary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "rio3224",
+      "name": "RIO 3224",
+      "category": "stage-box",
+      "inputs": [
+        {
+          "id": "xlr-in-1",
+          "label": "XLR In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-2",
+          "label": "XLR In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-3",
+          "label": "XLR In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-4",
+          "label": "XLR In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-5",
+          "label": "XLR In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-6",
+          "label": "XLR In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-7",
+          "label": "XLR In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-8",
+          "label": "XLR In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-9",
+          "label": "XLR In 9",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-10",
+          "label": "XLR In 10",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-11",
+          "label": "XLR In 11",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-12",
+          "label": "XLR In 12",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-13",
+          "label": "XLR In 13",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-14",
+          "label": "XLR In 14",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-15",
+          "label": "XLR In 15",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-16",
+          "label": "XLR In 16",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-17",
+          "label": "XLR In 17",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-18",
+          "label": "XLR In 18",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-19",
+          "label": "XLR In 19",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-20",
+          "label": "XLR In 20",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-21",
+          "label": "XLR In 21",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-22",
+          "label": "XLR In 22",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-23",
+          "label": "XLR In 23",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-24",
+          "label": "XLR In 24",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-25",
+          "label": "XLR In 25",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-26",
+          "label": "XLR In 26",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-27",
+          "label": "XLR In 27",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-28",
+          "label": "XLR In 28",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-29",
+          "label": "XLR In 29",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-30",
+          "label": "XLR In 30",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-31",
+          "label": "XLR In 31",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-32",
+          "label": "XLR In 32",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "xlr-out-1",
+          "label": "XLR Out 1",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-2",
+          "label": "XLR Out 2",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-3",
+          "label": "XLR Out 3",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-4",
+          "label": "XLR Out 4",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-5",
+          "label": "XLR Out 5",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-6",
+          "label": "XLR Out 6",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-7",
+          "label": "XLR Out 7",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-8",
+          "label": "XLR Out 8",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-9",
+          "label": "XLR Out 9",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-10",
+          "label": "XLR Out 10",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-11",
+          "label": "XLR Out 11",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-12",
+          "label": "XLR Out 12",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-13",
+          "label": "XLR Out 13",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-14",
+          "label": "XLR Out 14",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-15",
+          "label": "XLR Out 15",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-16",
+          "label": "XLR Out 16",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-17",
+          "label": "XLR Out 17",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-18",
+          "label": "XLR Out 18",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-19",
+          "label": "XLR Out 19",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-20",
+          "label": "XLR Out 20",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-21",
+          "label": "XLR Out 21",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-22",
+          "label": "XLR Out 22",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-23",
+          "label": "XLR Out 23",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-24",
+          "label": "XLR Out 24",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "dante-primary",
+          "label": "Dante Primary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "dante-secondary",
+          "label": "Dante Secondary",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "Midas-m32-full",
+      "name": "Midas M32 Full",
+      "category": "mixer-audio",
+      "inputs": [
+        {
+          "id": "xlr-in-1",
+          "label": "XLR In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-2",
+          "label": "XLR In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-3",
+          "label": "XLR In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-4",
+          "label": "XLR In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-5",
+          "label": "XLR In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-6",
+          "label": "XLR In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-7",
+          "label": "XLR In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-8",
+          "label": "XLR In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-9",
+          "label": "XLR In 9",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-10",
+          "label": "XLR In 10",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-11",
+          "label": "XLR In 11",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-12",
+          "label": "XLR In 12",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-13",
+          "label": "XLR In 13",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-14",
+          "label": "XLR In 14",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-15",
+          "label": "XLR In 15",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-16",
+          "label": "XLR In 16",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-17",
+          "label": "XLR In 17",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-18",
+          "label": "XLR In 18",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-19",
+          "label": "XLR In 19",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-20",
+          "label": "XLR In 20",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-21",
+          "label": "XLR In 21",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-22",
+          "label": "XLR In 22",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-23",
+          "label": "XLR In 23",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-24",
+          "label": "XLR In 24",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-25",
+          "label": "XLR In 25",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-26",
+          "label": "XLR In 26",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-27",
+          "label": "XLR In 27",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-28",
+          "label": "XLR In 28",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-29",
+          "label": "XLR In 29",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-30",
+          "label": "XLR In 30",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-31",
+          "label": "XLR In 31",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-32",
+          "label": "XLR In 32",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "AES-50-A",
+          "label": "AES 50 A",
+          "kind": "bidirectional",
+          "connectorCategory": "audio",
+          "connectorType": "AES50"
+        },
+        {
+          "id": "AES-50-B",
+          "label": "AES 50 B",
+          "kind": "bidirectional",
+          "connectorCategory": "audio",
+          "connectorType": "AES50"
+        },
+        {
+          "id": "control",
+          "label": "Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "xlr-out-1",
+          "label": "XLR Out 1",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-2",
+          "label": "XLR Out 2",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-3",
+          "label": "XLR Out 3",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-4",
+          "label": "XLR Out 4",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-5",
+          "label": "XLR Out 5",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-6",
+          "label": "XLR Out 6",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-7",
+          "label": "XLR Out 7",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-8",
+          "label": "XLR Out 8",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-9",
+          "label": "XLR Out 9",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-10",
+          "label": "XLR Out 10",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-11",
+          "label": "XLR Out 11",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-12",
+          "label": "XLR Out 12",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-13",
+          "label": "XLR Out 13",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-14",
+          "label": "XLR Out 14",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-15",
+          "label": "XLR Out 15",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-16",
+          "label": "XLR Out 16",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        }
+      ]
+    },
+    {
+      "id": "Midas-m32-r",
+      "name": "Midas M32 R",
+      "category": "mixer-audio",
+      "inputs": [
+        {
+          "id": "xlr-in-1",
+          "label": "XLR In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-2",
+          "label": "XLR In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-3",
+          "label": "XLR In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-4",
+          "label": "XLR In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-5",
+          "label": "XLR In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-6",
+          "label": "XLR In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-7",
+          "label": "XLR In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-8",
+          "label": "XLR In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-9",
+          "label": "XLR In 9",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-10",
+          "label": "XLR In 10",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-11",
+          "label": "XLR In 11",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-12",
+          "label": "XLR In 12",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-13",
+          "label": "XLR In 13",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-14",
+          "label": "XLR In 14",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-15",
+          "label": "XLR In 15",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-16",
+          "label": "XLR In 16",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "AES-50-A",
+          "label": "AES 50 A",
+          "kind": "bidirectional",
+          "connectorCategory": "audio",
+          "connectorType": "AES50"
+        },
+        {
+          "id": "AES-50-B",
+          "label": "AES 50 B",
+          "kind": "bidirectional",
+          "connectorCategory": "audio",
+          "connectorType": "AES50"
+        },
+        {
+          "id": "control",
+          "label": "Control",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "xlr-out-1",
+          "label": "XLR Out 1",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-2",
+          "label": "XLR Out 2",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-3",
+          "label": "XLR Out 3",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-4",
+          "label": "XLR Out 4",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-5",
+          "label": "XLR Out 5",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-6",
+          "label": "XLR Out 6",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-7",
+          "label": "XLR Out 7",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-8",
+          "label": "XLR Out 8",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        }
+      ]
+    },
+    {
+      "id": "ma3-light",
+      "name": "MA 3 Light",
+      "category": "mixer-luci",
+      "inputs": [
+        {
+          "id": "dmx-in",
+          "label": "DMX In",
+          "kind": "input",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "dmx-out-1",
+          "label": "DMX Out 1",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-2",
+          "label": "DMX Out 2",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-3",
+          "label": "DMX Out 3",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-4",
+          "label": "DMX Out 4",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-5",
+          "label": "DMX Out 5",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-6",
+          "label": "DMX Out 6",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "net-1",
+          "label": "net 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "net-2",
+          "label": "net 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "net-3",
+          "label": "net 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "ma3-full",
+      "name": "MA 3 Full",
+      "category": "mixer-luci",
+      "inputs": [
+        {
+          "id": "dmx-in",
+          "label": "DMX In",
+          "kind": "input",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "dmx-out-1",
+          "label": "DMX Out 1",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-2",
+          "label": "DMX Out 2",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-3",
+          "label": "DMX Out 3",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-4",
+          "label": "DMX Out 4",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-5",
+          "label": "DMX Out 5",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "dmx-out-6",
+          "label": "DMX Out 6",
+          "kind": "output",
+          "connectorCategory": "lighting",
+          "connectorType": "DMX 5p"
+        },
+        {
+          "id": "net-1",
+          "label": "net 1",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "net-2",
+          "label": "net 2",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        },
+        {
+          "id": "net-3",
+          "label": "net 3",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "DB-vio",
+      "name": "DB Vio",
+      "category": "pa",
+      "inputs": [
+        {
+          "id": "audio-in",
+          "label": "Audio In",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "rdnet-in",
+          "label": "RDNet In",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "audio-out",
+          "label": "Audio Out",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "rdnet-out",
+          "label": "RDNet Out",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        }
+      ]
+    },
+    {
+      "id": "db-control-8",
+      "name": "DB Control 8",
+      "category": "pa",
+      "inputs": [
+        {
+          "id": "rdnet-in-1",
+          "label": "RDnet In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-2",
+          "label": "RDnet In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-3",
+          "label": "RDnet In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-4",
+          "label": "RDnet In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-5",
+          "label": "RDnet In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-6",
+          "label": "RDnet In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-7",
+          "label": "RDnet In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        },
+        {
+          "id": "rdnet-in-8",
+          "label": "RDnet In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "RDNet"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "controll",
+          "label": "controll",
+          "kind": "bidirectional",
+          "connectorCategory": "network",
+          "connectorType": "Ethernet"
+        }
+      ]
+    },
+    {
+      "id": "dl32",
+      "name": "Midas DL32",
+      "category": "stage-box",
+      "inputs": [
+        {
+          "id": "xlr-in-1",
+          "label": "XLR In 1",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-2",
+          "label": "XLR In 2",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-3",
+          "label": "XLR In 3",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-4",
+          "label": "XLR In 4",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-5",
+          "label": "XLR In 5",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-6",
+          "label": "XLR In 6",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-7",
+          "label": "XLR In 7",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-8",
+          "label": "XLR In 8",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-9",
+          "label": "XLR In 9",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-10",
+          "label": "XLR In 10",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-11",
+          "label": "XLR In 11",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-12",
+          "label": "XLR In 12",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-13",
+          "label": "XLR In 13",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-14",
+          "label": "XLR In 14",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-15",
+          "label": "XLR In 15",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-16",
+          "label": "XLR In 16",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-17",
+          "label": "XLR In 17",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-18",
+          "label": "XLR In 18",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-19",
+          "label": "XLR In 19",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-20",
+          "label": "XLR In 20",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-21",
+          "label": "XLR In 21",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-22",
+          "label": "XLR In 22",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-23",
+          "label": "XLR In 23",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-24",
+          "label": "XLR In 24",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-25",
+          "label": "XLR In 25",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-26",
+          "label": "XLR In 26",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-27",
+          "label": "XLR In 27",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-28",
+          "label": "XLR In 28",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-29",
+          "label": "XLR In 29",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-30",
+          "label": "XLR In 30",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-31",
+          "label": "XLR In 31",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-in-32",
+          "label": "XLR In 32",
+          "kind": "input",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "xlr-out-1",
+          "label": "XLR Out 1",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-2",
+          "label": "XLR Out 2",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-3",
+          "label": "XLR Out 3",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-4",
+          "label": "XLR Out 4",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-5",
+          "label": "XLR Out 5",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-6",
+          "label": "XLR Out 6",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-7",
+          "label": "XLR Out 7",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-8",
+          "label": "XLR Out 8",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-9",
+          "label": "XLR Out 9",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-10",
+          "label": "XLR Out 10",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-11",
+          "label": "XLR Out 11",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-12",
+          "label": "XLR Out 12",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-13",
+          "label": "XLR Out 13",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-14",
+          "label": "XLR Out 14",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-15",
+          "label": "XLR Out 15",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "xlr-out-16",
+          "label": "XLR Out 16",
+          "kind": "output",
+          "connectorCategory": "audio",
+          "connectorType": "XLR"
+        },
+        {
+          "id": "AES-50-A",
+          "label": "AES 50 A",
+          "kind": "bidirectional",
+          "connectorCategory": "audio",
+          "connectorType": "AES50"
+        },
+        {
+          "id": "AES-50-B",
+          "label": "AES 50 B",
+          "kind": "bidirectional",
+          "connectorCategory": "audio",
+          "connectorType": "AES50"
+        }
+      ]
+    }
+  ]
+}

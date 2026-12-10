@@ -20,6 +20,7 @@ import {
   toSlug,
 } from '../lib/project'
 import { downloadFile } from '../lib/download'
+import { applySharedLibrary, getSharedLibrary } from '../lib/library'
 import { validateConnection } from '../lib/validation'
 import type {
   ConnectorCategory,
@@ -29,8 +30,18 @@ import type {
 } from '../types/schematic'
 
 export function useProjectEditor() {
-  const { state, update, undo, redo, endGroup, canUndo, canRedo, saveStatus } =
-    useProject()
+  const {
+    state,
+    update,
+    undo,
+    redo,
+    endGroup,
+    canUndo,
+    canRedo,
+    saveStatus,
+    libraryStatus,
+    refreshLibrary,
+  } = useProject()
   const {
     projectTitle,
     projectDescription,
@@ -66,11 +77,12 @@ export function useProjectEditor() {
     return false
   }
   const handleNewProject = () => {
-    const blank = createDefaultProject()
+    const blank = createDefaultProject(getSharedLibrary())
     update((current) => ({
       ...blank,
       categories: current.categories,
       deviceList: current.deviceList,
+      library: current.library,
     }))
     setActivePort(null)
     setSelectedNode(null)
@@ -297,10 +309,7 @@ export function useProjectEditor() {
       { length: count },
       (_, i) => ({
         id: createId('port'),
-        label:
-          count === 1 && start === -1
-            ? prefix.trim()
-            : `${prefix.trim()} ${start + i}`,
+        label: `${prefix.trim()} ${start + i}`,
         kind,
         connectorCategory,
         connectorType,
@@ -513,7 +522,7 @@ export function useProjectEditor() {
         notify('File non valido o versione del progetto non supportata.')
         return
       }
-      update(() => next)
+      update(() => applySharedLibrary(next, getSharedLibrary()))
       setActivePort(null)
       setSelectedNode(null)
       setMessage(
@@ -572,6 +581,8 @@ export function useProjectEditor() {
 
   return {
     state,
+    libraryStatus,
+    refreshLibrary,
     update,
     undo,
     redo,

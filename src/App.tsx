@@ -9,6 +9,7 @@ import { isDesktop } from './lib/storage'
 import { useProjectEditor } from './hooks/useProjectEditor'
 import { cleanConnections, createDefaultProject } from './lib/project'
 import { arrangeBySignal } from './lib/layout'
+import { getSharedLibrary } from './lib/library'
 
 function App() {
   const [showMacDownload, setShowMacDownload] = useState(false)
@@ -20,6 +21,8 @@ function App() {
     canUndo,
     canRedo,
     saveStatus,
+    libraryStatus,
+    refreshLibrary,
     projectTitle,
     projectDescription,
     categories,
@@ -150,6 +153,8 @@ function App() {
         onClose={() => setIsLibraryCollapsed(true)}
         categories={categories}
         devices={deviceList}
+        syncStatus={libraryStatus}
+        onRefreshLibrary={refreshLibrary}
         onAddDevice={handleAddDevice}
         onCreateCategory={handleCreateCategory}
         onCreateDevice={handleCreateDevice}
@@ -198,11 +203,11 @@ function App() {
         onResetLibraryToDefaults={() => {
           if (
             window.confirm(
-              'Ripristinare la libreria iniziale e svuotare lo schema? Potrai annullare questa operazione.',
+              'Ripristinare la libreria condivisa e svuotare lo schema? Potrai annullare questa operazione.',
             )
           ) {
             update(() => ({
-              ...createDefaultProject(),
+              ...createDefaultProject(getSharedLibrary()),
               projectTitle,
               projectDescription,
             }))

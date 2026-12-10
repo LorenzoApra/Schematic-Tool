@@ -1,6 +1,12 @@
+import catalog from '../../public/library.json' with { type: 'json' }
+import { LIBRARY_URL } from '../../src/lib/library'
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createDefaultProject, projectFile } from '../../src/lib/project'
+
+test.beforeEach(async ({ page }) => {
+  await page.route(LIBRARY_URL, (route) => route.fulfill({ json: catalog }))
+})
 
 async function demo(page: import('@playwright/test').Page) {
   await page.goto('./')
@@ -156,7 +162,9 @@ test('invalid imports and unavailable storage do not crash the workspace', async
       '{"deviceList":[null],"nodes":[],"connections":[],"categories":[]}',
     ),
   })
-  await expect(page.getByRole('status')).toContainText('File non valido')
+  await expect(
+    page.getByRole('status').filter({ hasText: 'File non valido' }),
+  ).toBeVisible()
   await expect(
     page.getByRole('button', { name: 'Esplora uno schema di esempio' }),
   ).toBeVisible()
@@ -448,13 +456,11 @@ test('trackpad zoom stays at the cursor while normal scrolling still pans the ca
     },
   ]
   await page.goto('./')
-  await page
-    .getByLabel('Importa progetto JSON')
-    .setInputFiles({
-      name: 'zoom.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(projectFile(state))),
-    })
+  await page.getByLabel('Importa progetto JSON').setInputFiles({
+    name: 'zoom.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(projectFile(state))),
+  })
   await expect(page.locator('.device-node')).toHaveCount(2)
   const stage = page.locator('.canvas-stage')
   await stage.evaluate((el) =>
@@ -522,19 +528,17 @@ test('trackpad zoom stays at the cursor while normal scrolling still pans the ca
     .toBeGreaterThan(scrollTop)
   await expect(page.locator('.zoom-value')).toHaveText('100%')
   expect(
-    await page
-      .locator('.library-panel')
-      .evaluate(
-        (el) =>
-          !el.dispatchEvent(
-            new WheelEvent('wheel', {
-              bubbles: true,
-              cancelable: true,
-              ctrlKey: true,
-              deltaY: -100,
-            }),
-          ),
-      ),
+    await page.locator('.library-panel').evaluate(
+      (el) =>
+        !el.dispatchEvent(
+          new WheelEvent('wheel', {
+            bubbles: true,
+            cancelable: true,
+            ctrlKey: true,
+            deltaY: -100,
+          }),
+        ),
+    ),
   ).toBe(false)
   await expect(page.locator('.connection-line')).toHaveCount(1)
 

@@ -96,6 +96,8 @@ jobs:
 
           Apri il ZIP e trascina Schematic nella cartella Applicazioni. Non richiede Node.js né una connessione Internet durante l’uso.
 
+          La libreria dispositivi viene aggiornata automaticamente dal file `public/library.json` su GitHub, condiviso con la versione Web. Senza connessione usa l’ultima copia disponibile. Le modifiche temporanee fatte dall’editor restano salvate nel progetto.
+
           I progetti dell’app sono salvati sul Mac. Per trasferirli dal web usa **Esporta progetto**, quindi **Apri progetto** nell’app.
           NOTES
           if [ -z "$MACOS_NOTARY_PROFILE" ]; then
