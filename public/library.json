@@ -95,6 +95,30 @@
     },
 
      {
+      "id": "dji-cinema-4d",
+      "name": "DJI Cinema 4D",
+      "category": "telecamere",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "sdi-out",
+          "label": "SDI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "SDI"
+        },
+        {
+          "id": "hdmi-out",
+          "label": "HDMI Out",
+          "kind": "output",
+          "connectorCategory": "video",
+          "connectorType": "HDMI"
+        },
+        
+      ]
+    },
+
+     {
       "id": "panasonic-Aw-HE145",
       "name": "Panasonic AW-HE145",
       "category": "telecamere",
