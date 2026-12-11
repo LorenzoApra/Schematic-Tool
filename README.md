@@ -9,7 +9,7 @@ Uno spazio di lavoro per progettare i flussi audio, video, rete e luci delle reg
 1. Cerca un dispositivo nella libreria. Fai clic per aggiungerlo oppure trascinalo nella posizione desiderata.
 2. Seleziona un’uscita e un ingresso dello stesso connettore. Puoi iniziare anche dall’ingresso; sono supportate le porte bidirezionali. Ogni porta accetta un solo cavo fisico.
 3. Usa **Ordina per flusso** per disporre i dispositivi da sorgenti a destinazioni e ridurre gli incroci. Le retroazioni sono gestite come gruppi.
-4. Per schemi affollati, attiva **Solo porte collegate**, filtra i segnali e seleziona un dispositivo o un cavo per evidenziarne le tratte. I percorsi ortogonali cercano di evitare gli ingombri dei dispositivi e separare i cavi.
+4. Per schemi affollati, attiva **Solo porte collegate**, filtra i segnali e seleziona un dispositivo o un cavo per evidenziarne le tratte. I percorsi ortogonali evitano gli ingombri dei dispositivi e riservano corsie separate ai cavi. Agli incroci un’interruzione del tratto inferiore rende distinguibili i collegamenti.
 5. Consulta **Patch list** e **Materiali**, oppure esporta JSON, PNG, matrice PDF e liste CSV.
 
 **I dati vengono salvati automaticamente su questo browser.** Non sono sincronizzati tra browser o computer. Esporta il progetto JSON per conservarne una copia o trasferirlo. Le importazioni e le modifiche alla libreria sono annullabili. I progetti precedenti con formato `live-show-schematic-project`, versione 1, sono compatibili; i collegamenti a porte mancanti o incompatibili vengono rimossi durante il caricamento.
@@ -109,7 +109,7 @@ L’anteprima compilata è su [http://127.0.0.1:4173/Schematic-Tool/](http://127
 
 ### Limiti pratici
 
-Il percorso dei cavi viene ricalcolato quando cambia la geometria. Dispositivi sovrapposti manualmente o schemi molto densi possono richiedere **Ordina per flusso** e qualche spostamento manuale. Per mantenere reattivo l’editor, la ricerca dei percorsi ha un limite di esplorazione e usa un percorso semplificato quando non trova una soluzione. La PNG rappresenta la vista corrente delle porte; il PDF contiene la matrice dei collegamenti. L’esportazione PNG adatta la risoluzione sui diagrammi grandi per rispettare i limiti dei canvas dei browser.
+Il percorso dei cavi viene ricalcolato quando cambia la geometria. Dispositivi sovrapposti manualmente o schemi molto densi possono richiedere **Ordina per flusso** e qualche spostamento manuale. I percorsi non possono condividere tratti paralleli, comprese le uscite dalle porte. Se la disposizione delle macchine impedisce un percorso separato, l’editor segnala i cavi senza spazio: allontana le macchine o usa **Ordina per flusso**. I cavi restano nel progetto e nella patch list. La PNG rappresenta la vista corrente delle porte; il PDF contiene la matrice dei collegamenti. L’esportazione PNG adatta la risoluzione sui diagrammi grandi per rispettare i limiti dei canvas dei browser.
 
 [Requisiti e compatibilità](docs/system-requirements.md)
 

@@ -10,6 +10,7 @@ import type {
   PortRef,
 } from '../types/schematic'
 import { Icon } from './Icon'
+import { CABLE_SPACING } from '../lib/routing'
 
 type PortViewMode = 'all' | 'input' | 'output' | 'bidirectional'
 interface Props {
@@ -85,6 +86,14 @@ export function DeviceNode({
       ),
     }))
     .filter((group) => group.ports.length)
+  const visiblePorts = new Set(
+    groups.flatMap((group) => group.ports.map((p) => `${p.kind}:${p.id}`)),
+  )
+  const hiddenConnectedPorts = allPorts.filter(
+    (p) =>
+      usedPorts.has(portKey({ nodeId: id, portId: p.id, kind: p.kind })) &&
+      (collapsed || !visiblePorts.has(`${p.kind}:${p.id}`)),
+  ).length
   const saveName = () => {
     if (name.trim()) onRenameNode(id, name)
     setEditing(false)
@@ -237,7 +246,10 @@ export function DeviceNode({
         </div>
       </header>
       {collapsed ? (
-        <div className="collapsed-node-meta">
+        <div
+          className="collapsed-node-meta"
+          style={{ paddingBottom: 12 + hiddenConnectedPorts * CABLE_SPACING }}
+        >
           {allPorts.length} porte <span>·</span>{' '}
           {
             allPorts.filter((p) =>
@@ -274,6 +286,12 @@ export function DeviceNode({
                 ? 'Nessuna porta collegata'
                 : 'Nessuna porta in questa vista'}
             </p>
+          )}
+          {hiddenConnectedPorts > 0 && (
+            <div
+              aria-hidden="true"
+              style={{ height: hiddenConnectedPorts * CABLE_SPACING }}
+            />
           )}
           <div className="node-footer" data-export-ignore>
             <span>{allPorts.length} porte</span>

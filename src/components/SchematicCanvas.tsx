@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   connectorTypeColors,
   fallbackConnectionColor,
@@ -7,6 +14,8 @@ import { connectorCategoryLabels } from '../data/connectors'
 import { portKey, toSlug } from '../lib/project'
 import {
   createRouter,
+  crossingGaps,
+  CABLE_SPACING,
   roundedPath,
   type Point,
   type Rect,
@@ -167,7 +176,7 @@ export function SchematicCanvas(props: Props) {
     }
   }, [nodes, devicesById, zoom, view, connectedOnly])
 
-  const extent = Object.values(measurements.rects).reduce(
+  const nodeExtent = Object.values(measurements.rects).reduce(
     (size, rect) => ({
       width: Math.max(size.width, rect.x + rect.width + 96),
       height: Math.max(size.height, rect.y + rect.height + 96),
@@ -178,8 +187,17 @@ export function SchematicCanvas(props: Props) {
     const stage = stageRef.current
     if (!stage) return
     const rects = Object.values(measurements.rects)
-    const width = Math.max(400, ...rects.map((r) => r.x + r.width + 64)),
-      height = Math.max(280, ...rects.map((r) => r.y + r.height + 64))
+    const points = layouts.flatMap((layout) => layout.points)
+    const width = Math.max(
+        400,
+        ...rects.map((r) => r.x + r.width + 64),
+        ...points.map((p) => p.x + 32),
+      ),
+      height = Math.max(
+        280,
+        ...rects.map((r) => r.y + r.height + 64),
+        ...points.map((p) => p.y + 32),
+      )
     setZoom(
       clampZoom(
         Math.min(stage.clientWidth / width, stage.clientHeight / height, 1),
@@ -257,17 +275,11 @@ export function SchematicCanvas(props: Props) {
   }, [zoom, snap])
 
   const layouts = useMemo(() => {
-    const router = createRouter(Object.values(measurements.rects))
-    return connections.flatMap((connection, i) => {
+    const pending = connections.flatMap((connection, i) => {
       const fromRect = measurements.rects[connection.from.nodeId],
         toRect = measurements.rects[connection.to.nodeId]
       if (!fromRect || !toRect) return []
-      const anchor = (
-        ref: PortRef,
-        rect: Rect,
-        opposite: Rect,
-        source: boolean,
-      ) => {
+      const anchor = (ref: PortRef, rect: Rect, opposite: Rect) => {
         const side =
           ref.kind === 'input'
             ? -1
@@ -285,23 +297,46 @@ export function SchematicCanvas(props: Props) {
         const hiddenIndex = hiddenRefs.findIndex(
           (r) => portKey(r) === portKey(ref),
         )
+        const visibleYs = Object.entries(measurements.ports)
+          .filter(([key]) => JSON.parse(key)[0] === ref.nodeId)
+          .map(([, point]) => point.y)
+        const hiddenTop = Math.max(rect.y + 84, ...visibleYs.map((y) => y + 24))
         return {
           point: {
             x: side > 0 ? rect.x + rect.width : rect.x,
             y:
-              visible?.y ??
-              rect.y +
-                72 +
-                ((hiddenIndex + 1) / (hiddenRefs.length + 1)) *
-                  Math.max(8, rect.height - 80),
+              Math.round(
+                (visible?.y ?? hiddenTop + hiddenIndex * CABLE_SPACING) * 1000,
+              ) / 1000,
           },
           side,
-          source,
         }
       }
-      const from = anchor(connection.from, fromRect, toRect, true),
-        to = anchor(connection.to, toRect, fromRect, false)
-      const points = router(from.point, to.point, from.side, to.side)
+      const from = anchor(connection.from, fromRect, toRect),
+        to = anchor(connection.to, toRect, fromRect)
+      return [{ connection, i, from, to }]
+    })
+    const router = createRouter(
+      Object.values(measurements.rects),
+      pending.map(({ from, to }) => ({
+        from: from.point,
+        to: to.point,
+        fromSide: from.side,
+        toSide: to.side,
+      })),
+    )
+    const paths = new Map<string, Point[]>()
+    // Route shorter cables first, with stable tie-breaking independent of filtering.
+    const distance = ({ from, to }: (typeof pending)[number]) =>
+      Math.abs(from.point.x - to.point.x) + Math.abs(from.point.y - to.point.y)
+    for (const { connection, from, to } of [...pending].sort(
+      (a, b) =>
+        distance(a) - distance(b) ||
+        a.connection.id.localeCompare(b.connection.id),
+    ))
+      paths.set(connection.id, router(from.point, to.point, from.side, to.side))
+    return pending.map(({ connection, i, from, to }) => {
+      const points = paths.get(connection.id)!
       const node = nodeMap.get(connection.from.nodeId),
         device = node && devicesById[node.deviceId]
       const port =
@@ -310,22 +345,36 @@ export function SchematicCanvas(props: Props) {
           (p) =>
             p.id === connection.from.portId && p.kind === connection.from.kind,
         )
-      return [
-        {
-          connection,
-          from: from.point,
-          to: to.point,
-          d: roundedPath(points),
-          label: `C${String(i + 1).padStart(2, '0')}`,
-          category: port?.connectorCategory,
-          type: port?.connectorType || '',
-          color:
-            connectorTypeColors[port?.connectorType || ''] ||
-            fallbackConnectionColor,
-        },
-      ]
+      return {
+        connection,
+        points,
+        from: from.point,
+        to: to.point,
+        d: roundedPath(points),
+        label: `C${String(i + 1).padStart(2, '0')}`,
+        category: port?.connectorCategory,
+        type: port?.connectorType || '',
+        color:
+          connectorTypeColors[port?.connectorType || ''] ||
+          fallbackConnectionColor,
+      }
     })
   }, [measurements, connections, nodeMap, devicesById])
+  const extent = layouts
+    .flatMap((layout) => layout.points)
+    .reduce(
+      (size, point) => ({
+        width: Math.max(size.width, point.x + 48),
+        height: Math.max(size.height, point.y + 48),
+      }),
+      nodeExtent,
+    )
+  const blockedCables = layouts.filter((layout) => !layout.points.length).length
+  const maskPrefix = useId().replaceAll(':', '')
+  const gaps = useMemo(
+    () => crossingGaps(layouts.map((layout) => layout.points)),
+    [layouts],
+  )
 
   const exportAction = async (type: 'png' | 'pdf') => {
     if (exporting) return
@@ -522,6 +571,18 @@ export function SchematicCanvas(props: Props) {
         </button>
       </div>
       <div className={`diagram-view ${view !== 'diagram' ? 'hidden' : ''}`}>
+        {blockedCables > 0 && (
+          <div className="routing-warning" role="status">
+            <span>
+              Spazio insufficiente per {blockedCables}{' '}
+              {blockedCables === 1 ? 'cavo' : 'cavi'}. Allontana le macchine o
+              usa “Ordina per flusso”.
+            </span>
+            <button type="button" onClick={() => setView('patch')}>
+              Apri patch list
+            </button>
+          </div>
+        )}
         <div
           ref={stageRef}
           className={`canvas-stage ${dragging ? 'dragging' : ''} ${dropActive ? 'drop-active' : ''}`}
@@ -588,7 +649,38 @@ export function SchematicCanvas(props: Props) {
                 viewBox={`0 0 ${extent.width} ${extent.height}`}
                 aria-label="Collegamenti dello schema"
               >
-                {layouts.map((layout) => {
+                <defs>
+                  {gaps.map(
+                    (points, index) =>
+                      points.length > 0 && (
+                        <mask
+                          key={index}
+                          id={`${maskPrefix}-cable-${index}`}
+                          maskUnits="userSpaceOnUse"
+                          x={0}
+                          y={0}
+                          width={extent.width}
+                          height={extent.height}
+                        >
+                          <rect
+                            width={extent.width}
+                            height={extent.height}
+                            fill="white"
+                          />
+                          {points.map((point) => (
+                            <circle
+                              key={`${point.x},${point.y}`}
+                              cx={point.x}
+                              cy={point.y}
+                              r={6}
+                              fill="black"
+                            />
+                          ))}
+                        </mask>
+                      ),
+                  )}
+                </defs>
+                {layouts.map((layout, index) => {
                   const { connection: c } = layout
                   const dimmed =
                     (signalFilter !== 'all' &&
@@ -601,18 +693,28 @@ export function SchematicCanvas(props: Props) {
                             c.to.nodeId !== focusNode,
                     )
                   const active = c.id === focusCable || c.id === selectedCable
+                  const mask = gaps[index].length
+                    ? `url(#${maskPrefix}-cable-${index})`
+                    : undefined
                   return (
                     <g
                       key={c.id}
+                      data-connection-id={c.id}
+                      data-route={JSON.stringify(layout.points)}
                       className={`cable-group ${dimmed ? 'dimmed' : ''} ${active ? 'selected' : ''}`}
                       onMouseEnter={() => setHoveredCable(c.id)}
                       onMouseLeave={() => setHoveredCable(null)}
                     >
                       <title>{`${layout.label} · ${layout.type}: ${nodeLabel(c.from.nodeId)} / ${portLabel(c.from)} → ${nodeLabel(c.to.nodeId)} / ${portLabel(c.to)}`}</title>
-                      <path d={layout.d} className="connection-outline" />
+                      <path
+                        d={layout.d}
+                        mask={mask}
+                        className="connection-outline"
+                      />
                       <path
                         d={layout.d}
                         className="connection-line"
+                        mask={mask}
                         style={{ stroke: layout.color }}
                       />
                       <path
