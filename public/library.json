@@ -93,8 +93,7 @@
         }
       ]
     },
-
-     {
+    {
       "id": "dji-cinema-4d",
       "name": "DJI Cinema 4D",
       "category": "telecamere",
@@ -113,12 +112,10 @@
           "kind": "output",
           "connectorCategory": "video",
           "connectorType": "HDMI"
-        },
-        
+        }
       ]
     },
-
-     {
+    {
       "id": "panasonic-Aw-HE145",
       "name": "Panasonic AW-HE145",
       "category": "telecamere",
@@ -147,7 +144,6 @@
         }
       ]
     },
-
     {
       "id": "panasonic-Aw-UE40",
       "name": "Panasonic AW-UE40",
@@ -170,8 +166,6 @@
         }
       ]
     },
-
-
     {
       "id": "tebe-constellation-2me",
       "name": "Tebe - Constellation 2ME",
