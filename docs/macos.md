@@ -49,14 +49,15 @@ Il test nativo carica la build desktop in WKWebView con dati temporanei isolati:
 
 Il workflow `.github/workflows/release-macos.yml` compila e collauda il pacchetto su Mac:
 
-- **Run workflow** crea un artifact scaricabile da GitHub Actions, senza pubblicare una release.
+- Ogni push su `master` verifica e compila la versione Mac, creando un artifact scaricabile senza pubblicare una release.
+- **Run workflow** permette di eseguire le stesse verifiche manualmente.
 - Un tag `v` seguito dalla versione esatta di `package.json` pubblica il ZIP in GitHub Releases e lo rende disponibile al pulsante sul sito.
 
 Esempio per la versione corrente, dopo aver committato e inviato le modifiche:
 
 ```sh
-git tag v0.2.2
-git push origin v0.2.2
+git tag v0.2.3
+git push origin v0.2.3
 ```
 
 La pubblicazione del sito resta affidata al workflow GitHub Pages esistente, con push su `master`. Non serve includere il ZIP nel sito o nel repository.

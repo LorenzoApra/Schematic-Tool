@@ -25,9 +25,12 @@ struct SmokeTests {
     @MainActor static func download(_ delegate: AppDelegate, label: String, destination: URL) async throws -> Data {
         delegate.chooseDownloadDestination = { _, choose in choose(destination) }
         _ = try await js(delegate, """
-            const button = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '\(label)');
-            if (!button) throw new Error('Pulsante \(label) non trovato');
-            button.click();
+            for (let i = 0; i < 200; i++) {
+                const button = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '\(label)');
+                if (button && !button.disabled) { button.click(); return true; }
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+            throw new Error('Pulsante \(label) non disponibile');
             """)
         for _ in 0..<150 {
             if FileManager.default.fileExists(atPath: destination.path) {
@@ -35,7 +38,15 @@ struct SmokeTests {
             }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
-        throw TestFailure("Esportazione \(label) non completata")
+        let details = try? await js(delegate, """
+            return JSON.stringify({
+                message: document.querySelector('.toast')?.textContent,
+                buttons: [...document.querySelectorAll('button')]
+                    .filter(b => ['PNG', 'PDF'].includes(b.textContent.trim()))
+                    .map(b => ({ label: b.textContent.trim(), disabled: b.disabled }))
+            });
+            """)
+        throw TestFailure("Esportazione \(label) non completata: \(details ?? "stato non disponibile")")
     }
 
     @MainActor static func run(_ delegate: AppDelegate, directory: URL) async throws {
