@@ -7,10 +7,14 @@ Uno spazio di lavoro per progettare i flussi audio, video, rete e luci delle reg
 ## Lavorare su uno schema
 
 1. Cerca un dispositivo nella libreria. Fai clic per aggiungerlo oppure trascinalo nella posizione desiderata.
-2. Seleziona un’uscita e un ingresso dello stesso connettore. Puoi iniziare anche dall’ingresso; sono supportate le porte bidirezionali. Ogni porta accetta un solo cavo fisico.
+2. Seleziona un’uscita e un ingresso. Puoi iniziare anche dall’ingresso; sono supportate le porte bidirezionali. Ogni porta accetta un solo cavo fisico. Per connettori diversi, come HDMI → SDI, l’editor aggiunge automaticamente un convertitore compatibile presente nella libreria del progetto e crea entrambi i cavi. Se manca un convertitore nella direzione richiesta, segnala il problema. L’intera operazione si annulla con **Annulla**.
 3. Usa **Ordina per flusso** per disporre i dispositivi da sorgenti a destinazioni e ridurre gli incroci. Le retroazioni sono gestite come gruppi.
 4. Per schemi affollati, attiva **Solo porte collegate**, filtra i segnali e seleziona un dispositivo o un cavo per evidenziarne le tratte. I percorsi ortogonali evitano gli ingombri dei dispositivi e riservano corsie separate ai cavi. Agli incroci un’interruzione del tratto inferiore rende distinguibili i collegamenti.
 5. Consulta **Patch list** e **Materiali**, oppure esporta JSON, PNG, matrice PDF e liste CSV.
+
+Per scrivere sui collegamenti, seleziona un cavo e premi la matita, fai doppio clic sul cavo o usa **Modifica testo** nella patch list. Il testo (massimo 200 caratteri) rimane visibile sullo schema, è cercabile nella patch list e viene incluso nel progetto, nella PNG, nel CSV e in un elenco aggiuntivo nel PDF. Sui tratti corti viene abbreviato: il dettaglio conserva sempre il testo completo. Salva un campo vuoto per rimuoverlo. Le modifiche sono annullabili e funzionano anche offline nell’app Mac.
+
+L’inserimento automatico cerca un singolo dispositivo nelle categorie dei convertitori/adattatori o con un nome che lo identifichi come tale. Verifica ingresso, uscita, formato e categoria del segnale; non usa mixer o switch come convertitori. Le capacità effettive (risoluzione, frequenza, protocollo) vanno verificate sull’hardware.
 
 **I dati vengono salvati automaticamente su questo browser.** Non sono sincronizzati tra browser o computer. Esporta il progetto JSON per conservarne una copia o trasferirlo. Le importazioni e le modifiche alla libreria sono annullabili. I progetti precedenti con formato `live-show-schematic-project`, versione 1, sono compatibili; i collegamenti a porte mancanti o incompatibili vengono rimossi durante il caricamento.
 

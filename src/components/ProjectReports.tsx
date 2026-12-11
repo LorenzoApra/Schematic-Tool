@@ -17,6 +17,7 @@ export function ProjectReports({
   getPortLabel,
   getConnector,
   onDeleteConnection,
+  onEditConnectionLabel,
 }: {
   view: 'patch' | 'equipment'
   nodes: NodeInstance[]
@@ -25,6 +26,7 @@ export function ProjectReports({
   getPortLabel: (ref: PortRef) => string
   getConnector: (ref: PortRef) => string
   onDeleteConnection: (id: string) => void
+  onEditConnectionLabel: (id: string) => void
 }) {
   const [search, setSearch] = useState('')
   const nodeLabel = (id: string) => {
@@ -41,6 +43,7 @@ export function ProjectReports({
         getPortLabel(c.from),
         nodeLabel(c.to.nodeId),
         getPortLabel(c.to),
+        c.label ?? '',
       ],
     }))
     .filter((row) =>
@@ -75,6 +78,7 @@ export function ProjectReports({
               'Porta sorgente',
               'Dispositivo destinazione',
               'Porta destinazione',
+              'Testo',
             ],
             ...rows.map((r) => r.values),
           ]
@@ -123,7 +127,7 @@ export function ProjectReports({
           <thead>
             <tr>
               {(view === 'patch'
-                ? ['Cavo', 'Segnale', 'Sorgente', 'Destinazione', '']
+                ? ['Cavo', 'Segnale', 'Sorgente', 'Destinazione', 'Testo', '']
                 : ['Materiale', 'Quantità', 'Tipo']
               ).map((label, i) => (
                 <th key={i}>{label}</th>
@@ -149,6 +153,19 @@ export function ProjectReports({
                       <small>{row.values[5]}</small>
                     </td>
                     <td>
+                      <span className="patch-cable-text">
+                        {row.values[6] || '—'}
+                      </span>
+                    </td>
+                    <td className="report-actions">
+                      <button
+                        type="button"
+                        className="icon-button"
+                        aria-label={`Modifica testo ${row.values[0]}`}
+                        onClick={() => onEditConnectionLabel(row.id)}
+                      >
+                        <Icon name="edit" size={16} />
+                      </button>
                       <button
                         type="button"
                         className="icon-button danger-quiet"

@@ -15,13 +15,12 @@ import {
   estimateNodeHeight,
   parseProject,
   projectFile,
-  resolvePort,
   samePort,
   toSlug,
 } from '../lib/project'
 import { downloadFile } from '../lib/download'
 import { applySharedLibrary, getSharedLibrary } from '../lib/library'
-import { validateConnection } from '../lib/validation'
+import { planConnection } from '../lib/connections'
 import type {
   ConnectorCategory,
   PortDefinition,
@@ -229,24 +228,23 @@ export function useProjectEditor() {
       )
       return
     }
-    const result = validateConnection({
-      ...pair,
-      connections,
-      resolvePort: (ref) => resolvePort(state, ref),
-    })
+    const result = planConnection(state, pair.source, pair.target)
     if (!result.valid) {
       notify(result.error || 'Collegamento non valido.')
       return
     }
     update((current) => ({
       ...current,
-      connections: [
-        ...current.connections,
-        { id: createId('cable'), from: pair.source, to: pair.target },
-      ],
+      nodes: [...current.nodes, ...result.nodes],
+      connections: [...current.connections, ...result.connections],
     }))
     setActivePort(null)
-    setMessage('Collegamento creato.')
+    if (result.nodes.length) setSelectedNode(result.nodes[0].id)
+    setMessage(
+      result.converter
+        ? `Aggiunto ${result.converter} e collegati i due cavi. Puoi annullare la modifica.`
+        : 'Collegamento creato.',
+    )
   }
 
   const handleCreateCategory = (label: string) => {

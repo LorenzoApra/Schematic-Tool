@@ -107,9 +107,33 @@ struct SmokeTests {
         guard restored == true else { throw TestFailure("Il progetto non viene ripristinato dopo la riapertura") }
         print("✓ Avvio offline, salvataggio nativo e ripristino del progetto")
 
+        _ = try await js(delegate, """
+            document.querySelector('.connection-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            await new Promise(resolve => setTimeout(resolve, 100));
+            document.querySelector('[aria-label="Modifica testo del collegamento"]').click();
+            await new Promise(resolve => setTimeout(resolve, 100));
+            const input = document.querySelector('[aria-label="Testo sul cavo"]');
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'Programma Mac');
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            await new Promise(resolve => setTimeout(resolve, 100));
+            document.querySelector('dialog form').requestSubmit();
+            await new Promise(resolve => setTimeout(resolve, 100));
+            window.dispatchEvent(new Event('schematic:save'));
+            await window.webkit.messageHandlers.projectStorage.postMessage({ action: 'flush' });
+            """)
+        delegate.webView.reload()
+        try await Task.sleep(nanoseconds: 600_000_000)
+        try await ready(delegate)
+        let labelRestored = try await js(delegate, "return document.querySelector('.cable-caption title')?.textContent === 'Programma Mac';") as? Bool
+        guard labelRestored == true else { throw TestFailure("Il testo del collegamento non viene ripristinato sul Mac") }
+        print("✓ Testo del collegamento salvato e ripristinato offline")
+
         let project = try await download(delegate, label: "Esporta progetto", destination: directory.appendingPathComponent("export.json"))
         let exported = try JSONSerialization.jsonObject(with: project) as? [String: Any]
-        guard exported?["format"] as? String == "live-show-schematic-project" else {
+        let exportedState = exported?["state"] as? [String: Any]
+        let exportedConnections = exportedState?["connections"] as? [[String: Any]]
+        guard exported?["format"] as? String == "live-show-schematic-project",
+              exportedConnections?.first?["label"] as? String == "Programma Mac" else {
             throw TestFailure("Formato JSON incompatibile con la versione web")
         }
         let png = try await download(delegate, label: "PNG", destination: directory.appendingPathComponent("export.png"))

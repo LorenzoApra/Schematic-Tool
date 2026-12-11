@@ -11,7 +11,8 @@ import {
   fallbackConnectionColor,
 } from '../data/connectorColors'
 import { connectorCategoryLabels } from '../data/connectors'
-import { portKey, toSlug } from '../lib/project'
+import { CONNECTION_LABEL_MAX_LENGTH, portKey, toSlug } from '../lib/project'
+import { placeCableLabel } from '../lib/cableLabels'
 import {
   createRouter,
   crossingGaps,
@@ -30,6 +31,7 @@ import type {
 import { DeviceNode } from './DeviceNode'
 import { ProjectReports } from './ProjectReports'
 import { Icon } from './Icon'
+import { Modal } from './Modal'
 import { clampZoom, useCanvasZoom } from '../hooks/useCanvasZoom'
 
 interface Props {
@@ -52,6 +54,7 @@ interface Props {
   onRenameNode: (id: string, name: string) => void
   onToggleNodeCollapse: (id: string) => void
   onDeleteConnection: (id: string) => void
+  onConnectionLabelChange: (id: string, label: string) => void
   onArrange: (heights: Record<string, number>) => void
   onLoadDemo: () => void
   onClear: () => void
@@ -83,6 +86,15 @@ export function SchematicCanvas(props: Props) {
     [selectedCable, setSelectedCable] = useState<string | null>(null)
   const [hoveredCable, setHoveredCable] = useState<string | null>(null),
     [exporting, setExporting] = useState(false)
+  const [editingCable, setEditingCable] = useState<string | null>(null)
+  const [labelDraft, setLabelDraft] = useState('')
+  const editLabel = (id: string) => {
+    setLabelDraft(connections.find((c) => c.id === id)?.label ?? '')
+    setEditingCable(id)
+    setSelectedCable(id)
+    setHoveredCable(null)
+    props.onSelectNode(null)
+  }
   const [dragging, setDragging] = useState(false),
     [dropActive, setDropActive] = useState(false)
   const [measurements, setMeasurements] = useState<Measurements>({
@@ -129,6 +141,15 @@ export function SchematicCanvas(props: Props) {
   const focusNode = nodes.some((n) => n.id === selectedNode)
     ? selectedNode
     : null
+  const isCableDimmed = (connection: Connection, category?: string) =>
+    (signalFilter !== 'all' && category !== signalFilter) ||
+    Boolean(
+      focusCable
+        ? connection.id !== focusCable
+        : focusNode &&
+            connection.from.nodeId !== focusNode &&
+            connection.to.nodeId !== focusNode,
+    )
 
   useLayoutEffect(() => {
     const content = contentRef.current
@@ -192,11 +213,17 @@ export function SchematicCanvas(props: Props) {
         400,
         ...rects.map((r) => r.x + r.width + 64),
         ...points.map((p) => p.x + 32),
+        ...cableLabels.flatMap((label) =>
+          label ? [label.x + label.width + 32] : [],
+        ),
       ),
       height = Math.max(
         280,
         ...rects.map((r) => r.y + r.height + 64),
         ...points.map((p) => p.y + 32),
+        ...cableLabels.flatMap((label) =>
+          label ? [label.y + label.height + 32] : [],
+        ),
       )
     setZoom(
       clampZoom(
@@ -360,6 +387,30 @@ export function SchematicCanvas(props: Props) {
       }
     })
   }, [measurements, connections, nodeMap, devicesById])
+  const cableLabels = useMemo(() => {
+    const obstacles = [
+      ...Object.values(measurements.rects),
+      ...layouts.flatMap((layout) =>
+        layout.points.slice(1).map((b, i) => {
+          const a = layout.points[i]
+          return {
+            x: Math.min(a.x, b.x) - 1,
+            y: Math.min(a.y, b.y) - 1,
+            width: Math.abs(a.x - b.x) + 2,
+            height: Math.abs(a.y - b.y) + 2,
+          }
+        }),
+      ),
+    ]
+    return layouts.map((layout) => {
+      const text = layout.connection.label
+      const label = text
+        ? placeCableLabel(layout.points, text, obstacles)
+        : null
+      if (label) obstacles.push(label)
+      return label
+    })
+  }, [layouts, measurements.rects])
   const extent = layouts
     .flatMap((layout) => layout.points)
     .reduce(
@@ -369,7 +420,16 @@ export function SchematicCanvas(props: Props) {
       }),
       nodeExtent,
     )
+  for (const label of cableLabels)
+    if (label) {
+      extent.width = Math.max(extent.width, label.x + label.width + 32)
+      extent.height = Math.max(extent.height, label.y + label.height + 32)
+    }
   const blockedCables = layouts.filter((layout) => !layout.points.length).length
+  const hiddenCaptions = layouts.filter(
+    (layout, index) =>
+      layout.connection.label && layout.points.length && !cableLabels[index],
+  ).length
   const maskPrefix = useId().replaceAll(':', '')
   const gaps = useMemo(
     () => crossingGaps(layouts.map((layout) => layout.points)),
@@ -583,6 +643,18 @@ export function SchematicCanvas(props: Props) {
             </button>
           </div>
         )}
+        {blockedCables === 0 && hiddenCaptions > 0 && (
+          <div className="routing-warning" role="status">
+            <span>
+              Spazio insufficiente per{' '}
+              {hiddenCaptions === 1 ? 'un testo' : `${hiddenCaptions} testi`}.
+              Allontana le macchine o usa “Ordina per flusso”.
+            </span>
+            <button type="button" onClick={() => setView('patch')}>
+              Leggi nella patch list
+            </button>
+          </div>
+        )}
         <div
           ref={stageRef}
           className={`canvas-stage ${dragging ? 'dragging' : ''} ${dropActive ? 'drop-active' : ''}`}
@@ -682,16 +754,7 @@ export function SchematicCanvas(props: Props) {
                 </defs>
                 {layouts.map((layout, index) => {
                   const { connection: c } = layout
-                  const dimmed =
-                    (signalFilter !== 'all' &&
-                      layout.category !== signalFilter) ||
-                    Boolean(
-                      focusCable
-                        ? c.id !== focusCable
-                        : focusNode &&
-                            c.from.nodeId !== focusNode &&
-                            c.to.nodeId !== focusNode,
-                    )
+                  const dimmed = isCableDimmed(c, layout.category)
                   const active = c.id === focusCable || c.id === selectedCable
                   const mask = gaps[index].length
                     ? `url(#${maskPrefix}-cable-${index})`
@@ -705,7 +768,7 @@ export function SchematicCanvas(props: Props) {
                       onMouseEnter={() => setHoveredCable(c.id)}
                       onMouseLeave={() => setHoveredCable(null)}
                     >
-                      <title>{`${layout.label} · ${layout.type}: ${nodeLabel(c.from.nodeId)} / ${portLabel(c.from)} → ${nodeLabel(c.to.nodeId)} / ${portLabel(c.to)}`}</title>
+                      <title>{`${layout.label}${c.label ? ` · ${c.label}` : ''} · ${layout.type}: ${nodeLabel(c.from.nodeId)} / ${portLabel(c.from)} → ${nodeLabel(c.to.nodeId)} / ${portLabel(c.to)}`}</title>
                       <path
                         d={layout.d}
                         mask={mask}
@@ -723,6 +786,7 @@ export function SchematicCanvas(props: Props) {
                         role="button"
                         tabIndex={0}
                         aria-label={`Seleziona ${layout.label}: ${nodeLabel(c.from.nodeId)} verso ${nodeLabel(c.to.nodeId)}`}
+                        onDoubleClick={() => editLabel(c.id)}
                         onClick={(event) => {
                           event.stopPropagation()
                           props.onSelectNode(null)
@@ -755,9 +819,10 @@ export function SchematicCanvas(props: Props) {
                         r={4}
                         fill={layout.color}
                       />
-                      {active && (
+                      {active && !c.label && (
                         <g
                           className="cable-label"
+                          data-export-ignore
                           transform={`translate(${layout.from.x + 34}, ${layout.from.y - 18})`}
                         >
                           <rect width={72} height={22} rx={5} />
@@ -769,6 +834,40 @@ export function SchematicCanvas(props: Props) {
                     </g>
                   )
                 })}
+                {cableLabels.map(
+                  (label, index) =>
+                    label && (
+                      <g
+                        key={layouts[index].connection.id}
+                        className={`cable-label cable-caption ${isCableDimmed(layouts[index].connection, layouts[index].category) ? 'dimmed' : ''}`}
+                        data-connection-id={layouts[index].connection.id}
+                        transform={`translate(${label.x}, ${label.y})`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Modifica testo del collegamento: ${layouts[index].connection.label}`}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          editLabel(layouts[index].connection.id)
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            editLabel(layouts[index].connection.id)
+                          }
+                        }}
+                      >
+                        <title>{layouts[index].connection.label}</title>
+                        <rect
+                          width={label.width}
+                          height={label.height}
+                          rx={5}
+                        />
+                        <text x={8} y={15}>
+                          {label.text}
+                        </text>
+                      </g>
+                    ),
+                )}
               </svg>
               {nodes.map(
                 (node) =>
@@ -854,7 +953,8 @@ export function SchematicCanvas(props: Props) {
               <strong>
                 {nodeLabel(activePort.nodeId)} · {portLabel(activePort)}
               </strong>
-              Seleziona una porta compatibile per collegare.
+              Seleziona la destinazione. Se serve, aggiungiamo un convertitore
+              dalla libreria.
             </span>
             <button
               type="button"
@@ -878,7 +978,21 @@ export function SchematicCanvas(props: Props) {
                 {portLabel(inspect.from)} → {portLabel(inspect.to)} ·{' '}
                 {connector(inspect.from)}
               </small>
+              {inspect.label && (
+                <small className="connection-caption-detail">
+                  {inspect.label}
+                </small>
+              )}
             </div>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Modifica testo del collegamento"
+              title="Testo del collegamento"
+              onClick={() => editLabel(inspect.id)}
+            >
+              <Icon name="edit" size={16} />
+            </button>
             <button
               type="button"
               className="icon-button danger-quiet"
@@ -963,7 +1077,46 @@ export function SchematicCanvas(props: Props) {
           getPortLabel={portLabel}
           getConnector={connector}
           onDeleteConnection={props.onDeleteConnection}
+          onEditConnectionLabel={editLabel}
         />
+      )}
+      {editingCable && connections.some((c) => c.id === editingCable) && (
+        <Modal
+          title="Testo del collegamento"
+          onClose={() => setEditingCable(null)}
+        >
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              props.onConnectionLabelChange(editingCable, labelDraft.trim())
+              setEditingCable(null)
+            }}
+          >
+            <label className="field-label">
+              Testo sul cavo
+              <input
+                autoFocus
+                aria-label="Testo sul cavo"
+                maxLength={CONNECTION_LABEL_MAX_LENGTH}
+                value={labelDraft}
+                onChange={(event) => setLabelDraft(event.target.value)}
+                placeholder="Es. Programma, Camera 1, Backup…"
+              />
+            </label>
+            <p className="muted">
+              Il testo compare sullo schema e nella patch list e viene salvato
+              nel progetto. Lascia vuoto per rimuoverlo.
+            </p>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setEditingCable(null)}>
+                Annulla
+              </button>
+              <button type="submit" className="primary">
+                Salva testo
+              </button>
+            </div>
+          </form>
+        </Modal>
       )}
       <footer className="workspace-footer">
         <span className="footer-status">

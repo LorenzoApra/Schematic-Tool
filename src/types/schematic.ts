@@ -43,9 +43,11 @@ export interface Connection {
   id: string
   from: PortRef
   to: PortRef
+  label?: string
 }
 
 export interface ValidationResult {
   valid: boolean
   error?: string
+  code?: 'connector-mismatch'
 }

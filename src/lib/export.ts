@@ -219,6 +219,39 @@ export async function exportMatrix(
     }
   }
 
+  const labeled = connections.flatMap((connection, index) =>
+    connection.label ? [{ connection, index }] : [],
+  )
+  if (labeled.length) {
+    let y = pageHeight
+    const line = (text: string, bold = false) => {
+      doc.setFont('helvetica', bold ? 'bold' : 'normal')
+      doc.setFontSize(10)
+      for (const part of doc.splitTextToSize(
+        text,
+        pageWidth - margin * 2,
+      ) as string[]) {
+        if (y > pageHeight - margin) {
+          doc.addPage()
+          doc.setTextColor(25, 34, 51)
+          doc.setFontSize(16)
+          doc.text('Testi dei collegamenti', margin, margin + 16)
+          doc.setFontSize(10)
+          y = margin + 44
+        }
+        doc.text(part, margin, y)
+        y += 14
+      }
+    }
+    for (const { connection: c, index } of labeled) {
+      line(
+        `C${String(index + 1).padStart(2, '0')} | ${getNodeLabel(c.from.nodeId)} / ${getPortDefinition(c.from)?.label ?? c.from.portId} -> ${getNodeLabel(c.to.nodeId)} / ${getPortDefinition(c.to)?.label ?? c.to.portId}`,
+        true,
+      )
+      line(c.label!)
+      y += 12
+    }
+  }
   downloadFile('connections-report.pdf', doc.output('blob'))
 }
 

@@ -16,6 +16,7 @@ import type {
 } from '../types/schematic'
 
 export { STORAGE_KEY } from './storage'
+export const CONNECTION_LABEL_MAX_LENGTH = 200
 const CONSTELLATION_DEVICE_ID = 'tebe-constellation-2me'
 export interface LibrarySnapshot {
   categories: DeviceCategory[]
@@ -364,7 +365,14 @@ export function parseProject(value: unknown): ProjectState | null {
   if (!unique(nodes.map((n) => n.id))) return null
   if (
     !state.connections.every(
-      (c) => record(c) && nonEmpty(c.id) && isRef(c.from) && isRef(c.to),
+      (c) =>
+        record(c) &&
+        nonEmpty(c.id) &&
+        isRef(c.from) &&
+        isRef(c.to) &&
+        (c.label === undefined ||
+          (typeof c.label === 'string' &&
+            c.label.length <= CONNECTION_LABEL_MAX_LENGTH)),
     )
   )
     return null

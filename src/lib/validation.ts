@@ -86,6 +86,7 @@ export function validateConnection({
     return {
       valid: false,
       error: `Connettori diversi: ${sourcePort.connectorType} e ${targetPort.connectorType}. Usa un convertitore compatibile.`,
+      code: 'connector-mismatch',
     }
   }
 

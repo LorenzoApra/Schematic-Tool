@@ -317,6 +317,14 @@ function App() {
               connections: current.connections.filter((c) => c.id !== id),
             }))
           }
+          onConnectionLabelChange={(id, label) =>
+            update((current) => ({
+              ...current,
+              connections: current.connections.map((c) =>
+                c.id === id ? { ...c, label: label || undefined } : c,
+              ),
+            }))
+          }
           onArrange={(heights) =>
             update((current) => ({
               ...current,
@@ -427,7 +435,11 @@ function App() {
               <strong>2. Collega le porte</strong>
               <br />
               Fai clic su un’uscita e poi su un ingresso dello stesso tipo. Puoi
-              partire anche dall’ingresso. Ogni porta accetta un solo cavo.
+              partire anche dall’ingresso. Ogni porta accetta un solo cavo. Se i
+              connettori sono diversi, viene aggiunto un convertitore
+              compatibile dalla libreria quando disponibile. Seleziona un cavo e
+              usa la matita per aggiungere testo; puoi anche fare doppio clic
+              sul collegamento.
             </p>
             <p>
               <strong>3. Porta lo schema con te</strong>

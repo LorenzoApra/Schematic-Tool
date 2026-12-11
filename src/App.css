@@ -644,6 +644,37 @@
   font-size: 10px;
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
+.cable-caption {
+  pointer-events: all;
+  cursor: pointer;
+}
+.cable-caption.dimmed {
+  opacity: 0.12;
+}
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+.cable-caption:hover rect,
+.cable-caption:focus-visible rect {
+  stroke: var(--accent);
+}
+.cable-caption:focus-visible {
+  outline: none;
+}
+.connection-caption-detail,
+.patch-cable-text {
+  overflow-wrap: anywhere;
+  max-width: 260px;
+}
+.report-actions {
+  white-space: nowrap;
+}
+.cable-inspector > .icon-button {
+  flex-shrink: 0;
+}
 .device-node {
   position: absolute;
   width: 336px;
