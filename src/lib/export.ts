@@ -48,7 +48,7 @@ export async function exportMatrix(
     doc.text('Connections Matrix', margin, margin)
     doc.setFontSize(10)
     doc.text('No connections configured.', margin, margin + 22)
-    doc.save('connections-report.pdf')
+    downloadFile('connections-report.pdf', doc.output('blob'))
     return
   }
 
@@ -91,7 +91,7 @@ export async function exportMatrix(
       margin,
       margin + 22,
     )
-    doc.save('connections-report.pdf')
+    downloadFile('connections-report.pdf', doc.output('blob'))
     return
   }
 
@@ -219,7 +219,7 @@ export async function exportMatrix(
     }
   }
 
-  doc.save('connections-report.pdf')
+  downloadFile('connections-report.pdf', doc.output('blob'))
 }
 
 export async function exportGraphic(content: HTMLElement, title: string) {
