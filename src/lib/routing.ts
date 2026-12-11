@@ -125,23 +125,30 @@ export function createRouter(
   requests: RouteRequest[] = [],
 ) {
   const reserved: Segment[] = []
-  const terminals = new Map<string, { start: Point; end: Point }>()
+  let nextOwner = 0
+  const terminals = new Map<
+    string,
+    { owner: string; start: Point; end: Point }[]
+  >()
   const prepare = (r: RouteRequest) => {
-    const owner = requestKey(r)
-    if (terminals.has(owner)) return terminals.get(owner)!
+    const owner = String(nextOwner++)
     const facing =
       r.fromSide !== r.toSide && (r.to.x - r.from.x) * r.fromSide > 0
     const stub = facing ? Math.min(16, Math.abs(r.to.x - r.from.x) / 3) : 16
     const start = { x: r.from.x + r.fromSide * stub, y: r.from.y }
     const end = { x: r.to.x + r.toSide * stub, y: r.to.y }
-    terminals.set(owner, { start, end })
     reserved.push(
       ...segments([r.from, start], owner),
       ...segments([end, r.to], owner),
     )
-    return { start, end }
+    return { owner, start, end }
   }
-  requests.forEach(prepare)
+  for (const request of requests) {
+    const key = requestKey(request)
+    const entries = terminals.get(key) ?? []
+    entries.push(prepare(request))
+    terminals.set(key, entries)
+  }
 
   return (
     from: Point,
@@ -149,9 +156,9 @@ export function createRouter(
     fromSide: number,
     toSide: number,
   ): Point[] => {
-    const request = { from, to, fromSide, toSide },
-      owner = requestKey(request)
-    const { start, end } = prepare(request)
+    const request = { from, to, fromSide, toSide }
+    const { owner, start, end } =
+      terminals.get(requestKey(request))?.shift() ?? prepare(request)
     if (start.x < 0 || end.x < 0 || from.y < 0 || to.y < 0) return []
 
     const conflict = (a: Point, b: Point, existing: Segment) => {

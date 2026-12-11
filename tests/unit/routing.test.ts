@@ -184,3 +184,16 @@ test('perpendicular crossings cut only the lower cable without altering selectab
   assert.deepEqual(paths, original)
   assert.deepEqual(crossingGaps([paths[0], []]), [[], []])
 })
+
+test('coincident ports from overlapping machines cannot share reserved terminal segments', () => {
+  const request = {
+    from: { x: 100, y: 150 },
+    to: { x: 600, y: 150 },
+    fromSide: 1,
+    toSide: -1,
+  }
+  assert.deepEqual(routeAll([], [request, structuredClone(request)]), [[], []])
+  const route = createRouter([])
+  assert.ok(route(request.from, request.to, 1, -1).length > 0)
+  assert.deepEqual(route(request.from, request.to, 1, -1), [])
+})
