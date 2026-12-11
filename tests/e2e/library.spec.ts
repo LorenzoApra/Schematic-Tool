@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 import bundled from '../../public/library.json' with { type: 'json' }
-import { LIBRARY_URL } from '../../src/lib/library'
+import { LIBRARY_URL, LIBRARY_LATEST_URL } from '../../src/lib/library'
+import { LIBRARY_CACHE_KEY, parseLibraryDocument } from '../../src/lib/library'
+import { createDefaultProject } from '../../src/lib/project'
 import { STORAGE_KEY } from '../../src/lib/storage'
 
 // Exercise the shared-file contract without depending on the live repository.
@@ -9,10 +11,12 @@ test('GitHub updates preserve edits made in the editor, exported projects and of
 }) => {
   const remote = structuredClone(bundled)
   let offline = false
-  await page.route(LIBRARY_URL, (route) =>
-    offline
-      ? route.abort('internetdisconnected')
-      : route.fulfill({ json: remote }),
+  await page.route(
+    (url) => url.href === LIBRARY_URL || url.href === LIBRARY_LATEST_URL,
+    (route) =>
+      offline
+        ? route.abort('internetdisconnected')
+        : route.fulfill({ json: remote }),
   )
   await page.goto('./')
   const status = page.getByLabel('Stato libreria condivisa')
@@ -96,18 +100,74 @@ test('GitHub updates preserve edits made in the editor, exported projects and of
 test('invalid upstream data leaves the bundled library and project usable', async ({
   page,
 }) => {
-  await page.route(LIBRARY_URL, (route) =>
-    route.fulfill({
-      json: { format: 'schematic-device-library', version: 99 },
-    }),
+  await page.route(
+    (url) => url.href === LIBRARY_URL || url.href === LIBRARY_LATEST_URL,
+    (route) =>
+      route.fulfill({
+        json: { format: 'schematic-device-library', version: 99 },
+      }),
   )
   await page.goto('./')
   await expect(page.getByLabel('Stato libreria condivisa')).toContainText(
-    'Libreria offline',
+    'file JSON su GitHub non è valido',
   )
   await page
     .getByRole('button', { name: 'Esplora uno schema di esempio' })
     .click()
   await expect(page.locator('.device-node')).toHaveCount(3)
   await expect(page.locator('.connection-line')).toHaveCount(2)
+})
+
+test('manual refresh adds Cinema 4D from the current revision while the CDN is stale and preserves project devices', async ({
+  page,
+}) => {
+  const stale = structuredClone(bundled)
+  stale.deviceList = stale.deviceList.filter(
+    (device) => device.id !== 'dji-cinema-4d',
+  )
+  const project = createDefaultProject(parseLibraryDocument(stale)!)
+  project.deviceList.push({
+    id: 'temporary-device',
+    name: 'Dispositivo provvisorio',
+    category: 'telecamere',
+    inputs: [],
+    outputs: [],
+  })
+  await page.addInitScript(
+    ({ state, cache, storageKey, cacheKey }) => {
+      localStorage.setItem(storageKey, JSON.stringify(state))
+      localStorage.setItem(cacheKey, JSON.stringify(cache))
+    },
+    {
+      state: project,
+      cache: stale,
+      storageKey: STORAGE_KEY,
+      cacheKey: LIBRARY_CACHE_KEY,
+    },
+  )
+  await page.route(LIBRARY_URL, (route) => route.fulfill({ json: stale }))
+  await page.route(LIBRARY_LATEST_URL, (route) =>
+    route.fulfill({ json: bundled }),
+  )
+  await page.goto('./')
+  await expect(page.getByLabel('Stato libreria condivisa')).toHaveText(
+    'Libreria condivisa aggiornata',
+  )
+  await page.getByLabel('Cerca nella libreria').fill('cinema')
+  await expect(page.getByRole('button', { name: /DJI Cinema 4D/ })).toHaveCount(
+    0,
+  )
+  await page.getByRole('button', { name: 'Gestisci libreria' }).click()
+  await page
+    .getByRole('button', { name: 'Aggiorna libreria', exact: true })
+    .click()
+  await expect(page.getByRole('dialog')).toContainText('DJI Cinema 4D')
+  await page.getByRole('button', { name: 'Chiudi', exact: true }).click()
+  await expect(
+    page.getByRole('button', { name: /DJI Cinema 4D/ }),
+  ).toBeVisible()
+  await page.getByLabel('Cerca nella libreria').fill('provvisorio')
+  await expect(
+    page.getByRole('button', { name: /Dispositivo provvisorio/ }),
+  ).toBeVisible()
 })

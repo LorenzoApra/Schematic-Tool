@@ -65,10 +65,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
     // Integration tests inject isolated files and avoid system panels.
     var onReady: (() -> Void)?
     var chooseDownloadDestination: ((String, @escaping (URL?) -> Void) -> Void)?
-    // Fixed upstream endpoint; JavaScript cannot request arbitrary network URLs.
-    var fetchLibrary: () async throws -> String = {
-        let url = URL(string: "https://raw.githubusercontent.com/LorenzoApra/Schematic-Tool/master/public/library.json")!
-        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+    // Fixed upstream endpoints; JavaScript cannot request arbitrary network URLs.
+    var fetchLibrary: (_ fresh: Bool) async throws -> String = { fresh in
+        let url = URL(string: fresh
+            ? "https://api.github.com/repos/LorenzoApra/Schematic-Tool/contents/public/library.json?ref=master"
+            : "https://raw.githubusercontent.com/LorenzoApra/Schematic-Tool/master/public/library.json")!
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        if fresh { request.setValue("application/vnd.github.raw+json", forHTTPHeaderField: "Accept") }
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200,
               data.count <= 5 * 1024 * 1024, let value = String(data: data, encoding: .utf8) else {
@@ -257,7 +260,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
                                replyHandler: @escaping (Any?, String?) -> Void) {
         if action == "fetch" {
             Task { @MainActor in
-                do { replyHandler(try await fetchLibrary(), nil) }
+                do { replyHandler(try await fetchLibrary(body["fresh"] as? Bool ?? false), nil) }
                 catch { replyHandler(nil, error.localizedDescription) }
             }
             return

@@ -6,6 +6,9 @@ import {
   getSharedLibrary,
   initializeLibraryCache,
   LIBRARY_CACHE_KEY,
+  LIBRARY_URL,
+  LIBRARY_LATEST_URL,
+  LibraryFormatError,
   parseLibraryDocument,
   refreshSharedLibrary,
 } from '../../src/lib/library'
@@ -199,4 +202,44 @@ test('cache, refresh deduplication, offline failures and invalid remote data pre
   storage.set(LIBRARY_CACHE_KEY, '{broken')
   await initializeLibraryCache()
   assert.equal(getSharedLibrary().deviceList[0].name, 'Fresh online')
+})
+
+test('manual refresh bypasses stale CDN data and invalid latest JSON cannot overwrite the valid catalog', async (t) => {
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
+  t.after(() => {
+    if (originalWindow)
+      Object.defineProperty(globalThis, 'window', originalWindow)
+    else Reflect.deleteProperty(globalThis, 'window')
+  })
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: { localStorage: { setItem: () => {} } },
+  })
+  const latest = catalog()
+  latest.deviceList[0].name = 'Catalogo corrente API'
+  let invalidLatest = false
+  const urls: string[] = []
+  const fetch = t.mock.method(globalThis, 'fetch', async (url: string) => {
+    urls.push(url)
+    return new Response(
+      url === LIBRARY_URL
+        ? '{"deviceList":[},]}'
+        : invalidLatest
+          ? '{invalid'
+          : JSON.stringify(latest),
+    )
+  })
+  await refreshSharedLibrary()
+  assert.deepEqual(urls, [LIBRARY_URL, LIBRARY_LATEST_URL])
+  urls.length = 0
+  await refreshSharedLibrary(true)
+  assert.deepEqual(urls, [LIBRARY_LATEST_URL])
+  assert.deepEqual(fetch.mock.calls.at(-1)!.arguments[1]?.headers, {
+    Accept: 'application/vnd.github.raw+json',
+  })
+  invalidLatest = true
+  urls.length = 0
+  await assert.rejects(refreshSharedLibrary(true), LibraryFormatError)
+  assert.deepEqual(urls, [LIBRARY_LATEST_URL])
+  assert.equal(getSharedLibrary().deviceList[0].name, 'Catalogo corrente API')
 })

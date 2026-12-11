@@ -154,7 +154,7 @@ function App() {
         categories={categories}
         devices={deviceList}
         syncStatus={libraryStatus}
-        onRefreshLibrary={refreshLibrary}
+        onRefreshLibrary={() => refreshLibrary(true)}
         onAddDevice={handleAddDevice}
         onCreateCategory={handleCreateCategory}
         onCreateDevice={handleCreateDevice}

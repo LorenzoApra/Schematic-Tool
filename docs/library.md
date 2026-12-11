@@ -4,7 +4,7 @@ Il catalogo centrale è [public/library.json](../public/library.json). È l’un
 
 ## Aggiornamenti automatici
 
-Entrambe le versioni controllano il file su `raw.githubusercontent.com` all’avvio, ogni cinque minuti e al ritorno della connessione. **Gestisci libreria → Aggiorna libreria** forza un controllo. Il sito viene anche ricompilato dalla pipeline Pages quando cambia il repository; l’app Mac già aggiornata alla versione 0.2.0 o successiva riceve il catalogo senza reinstallazione.
+Entrambe le versioni controllano il file su `raw.githubusercontent.com` all’avvio, ogni cinque minuti e al ritorno della connessione. **Gestisci libreria → Aggiorna libreria** legge la revisione corrente tramite l’API GitHub, evitando il ritardo della cache del catalogo raw. Se il file JSON non è valido, l’app lo segnala e conserva la libreria precedente. Anche il controllo automatico prova l’API quando la copia raw non è leggibile. Il sito viene anche ricompilato dalla pipeline Pages quando cambia il repository; l’app Mac già aggiornata alla versione 0.2.0 o successiva riceve il catalogo senza reinstallazione.
 
 L’editor parte subito con la copia inclusa nella compilazione o con l’ultima copia valida scaricata. Se GitHub non risponde, la connessione manca o il file è invalido, conserva la libreria disponibile e mostra lo stato offline. Un file di libreria può contenere al massimo 3.000 dispositivi, 1.000 categorie, 2.000 porte per dispositivo e 5 MB complessivi.
 

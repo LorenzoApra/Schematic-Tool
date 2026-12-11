@@ -1,11 +1,14 @@
 import catalog from '../../public/library.json' with { type: 'json' }
-import { LIBRARY_URL } from '../../src/lib/library'
+import { LIBRARY_URL, LIBRARY_LATEST_URL } from '../../src/lib/library'
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createDefaultProject, projectFile } from '../../src/lib/project'
 
 test.beforeEach(async ({ page }) => {
-  await page.route(LIBRARY_URL, (route) => route.fulfill({ json: catalog }))
+  await page.route(
+    (url) => url.href === LIBRARY_URL || url.href === LIBRARY_LATEST_URL,
+    (route) => route.fulfill({ json: catalog }),
+  )
 })
 
 async function demo(page: import('@playwright/test').Page) {

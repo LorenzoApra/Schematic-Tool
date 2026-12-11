@@ -9,12 +9,21 @@ import { isDesktop } from './storage'
 
 export const LIBRARY_URL =
   'https://raw.githubusercontent.com/LorenzoApra/Schematic-Tool/master/public/library.json'
+export const LIBRARY_LATEST_URL =
+  'https://api.github.com/repos/LorenzoApra/Schematic-Tool/contents/public/library.json?ref=master'
 export const LIBRARY_CACHE_KEY = 'schematic-shared-library-v1'
 export const LIBRARY_MAX_BYTES = 5 * 1024 * 1024
 
 export interface LibraryDocument extends LibrarySnapshot {
   format: 'schematic-device-library'
   version: 1
+}
+
+export class LibraryFormatError extends Error {
+  constructor() {
+    super('Il file JSON della libreria non è valido')
+    this.name = 'LibraryFormatError'
+  }
 }
 
 export function parseLibraryDocument(value: unknown): LibraryDocument | null {
@@ -167,6 +176,7 @@ type LibraryBridge = {
   postMessage: (message: {
     action: 'load' | 'save' | 'fetch'
     value?: string
+    fresh?: boolean
   }) => Promise<string | null>
 }
 function nativeLibrary(): LibraryBridge {
@@ -181,9 +191,15 @@ function nativeLibrary(): LibraryBridge {
 }
 function parseText(text: string): LibraryDocument {
   if (new TextEncoder().encode(text).byteLength > LIBRARY_MAX_BYTES)
-    throw new Error('Libreria troppo grande')
-  const library = parseLibraryDocument(JSON.parse(text))
-  if (!library) throw new Error('Libreria condivisa non valida')
+    throw new LibraryFormatError()
+  let value: unknown
+  try {
+    value = JSON.parse(text)
+  } catch {
+    throw new LibraryFormatError()
+  }
+  const library = parseLibraryDocument(value)
+  if (!library) throw new LibraryFormatError()
   return library
 }
 
@@ -198,25 +214,40 @@ export async function initializeLibraryCache() {
   }
 }
 
-export function refreshSharedLibrary(): Promise<LibraryDocument> {
+async function fetchLibrary(fresh: boolean): Promise<LibraryDocument> {
+  let text: string
+  if (isDesktop) {
+    const value = await nativeLibrary().postMessage({ action: 'fetch', fresh })
+    if (!value) throw new Error('Libreria non disponibile')
+    text = value
+  } else {
+    const response = await fetch(fresh ? LIBRARY_LATEST_URL : LIBRARY_URL, {
+      cache: 'no-store',
+      ...(fresh
+        ? { headers: { Accept: 'application/vnd.github.raw+json' } }
+        : {}),
+      signal: AbortSignal.timeout(10_000),
+    })
+    if (!response.ok) throw new Error('Libreria non disponibile')
+    if (Number(response.headers.get('content-length')) > LIBRARY_MAX_BYTES)
+      throw new Error('Libreria troppo grande')
+    text = await response.text()
+  }
+  return parseText(text)
+}
+
+export function refreshSharedLibrary(fresh = false): Promise<LibraryDocument> {
   if (pending) return pending
   pending = (async () => {
-    let text: string
-    if (isDesktop) {
-      const value = await nativeLibrary().postMessage({ action: 'fetch' })
-      if (!value) throw new Error('Libreria non disponibile')
-      text = value
-    } else {
-      const response = await fetch(LIBRARY_URL, {
-        cache: 'no-store',
-        signal: AbortSignal.timeout(10_000),
-      })
-      if (!response.ok) throw new Error('Libreria non disponibile')
-      if (Number(response.headers.get('content-length')) > LIBRARY_MAX_BYTES)
-        throw new Error('Libreria troppo grande')
-      text = await response.text()
+    let library: LibraryDocument
+    try {
+      library = await fetchLibrary(fresh)
+    } catch (error) {
+      // The API is authoritative on manual refresh; a malformed latest file must
+      // never be hidden by an older valid CDN copy. Network failures can fall back.
+      if (fresh && error instanceof LibraryFormatError) throw error
+      library = await fetchLibrary(!fresh)
     }
-    const library = parseText(text)
     currentLibrary = library
     try {
       const value = JSON.stringify(library)

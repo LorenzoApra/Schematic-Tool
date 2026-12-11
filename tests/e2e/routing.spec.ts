@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import catalog from '../../public/library.json' with { type: 'json' }
 import { createDefaultProject, projectFile } from '../../src/lib/project'
-import { LIBRARY_URL } from '../../src/lib/library'
+import { LIBRARY_URL, LIBRARY_LATEST_URL } from '../../src/lib/library'
 
 async function checkCables(page: Page, count: number) {
   await expect(page.locator('.cable-group')).toHaveCount(count)
@@ -57,7 +57,10 @@ async function checkCables(page: Page, count: number) {
 test('camera cables remain separate after dragging, port filtering, collapsing, zoom and auto-layout', async ({
   page,
 }, info) => {
-  await page.route(LIBRARY_URL, (route) => route.fulfill({ json: catalog }))
+  await page.route(
+    (url) => url.href === LIBRARY_URL || url.href === LIBRARY_LATEST_URL,
+    (route) => route.fulfill({ json: catalog }),
+  )
   await page.setViewportSize({ width: 1800, height: 1100 })
   await page.emulateMedia({ colorScheme: 'dark' })
   const state = createDefaultProject()
@@ -126,7 +129,10 @@ test('camera cables remain separate after dragging, port filtering, collapsing, 
 test('overlapping machines show an actionable warning and retain the cable in the project', async ({
   page,
 }) => {
-  await page.route(LIBRARY_URL, (route) => route.fulfill({ json: catalog }))
+  await page.route(
+    (url) => url.href === LIBRARY_URL || url.href === LIBRARY_LATEST_URL,
+    (route) => route.fulfill({ json: catalog }),
+  )
   const state = createDefaultProject()
   state.nodes = [
     { id: 'camera', deviceId: 'panasonic-Aw-UE80', x: 64, y: 64 },

@@ -60,7 +60,7 @@ struct SmokeTests {
             """)
         let cached = try String(contentsOf: delegate.libraryCacheURL, encoding: .utf8)
         guard cached.contains("Camera sincronizzata") else { throw TestFailure("Cache nativa della libreria non salvata") }
-        delegate.fetchLibrary = { throw URLError(.notConnectedToInternet) }
+        delegate.fetchLibrary = { _ in throw URLError(.notConnectedToInternet) }
         delegate.webView.reload()
         try await Task.sleep(nanoseconds: 600_000_000)
         try await ready(delegate)
@@ -150,7 +150,7 @@ struct SmokeTests {
             webDirectory: Bundle.main.resourceURL!.appendingPathComponent("web"),
             projectURL: directory.appendingPathComponent("project.json"), showWindow: false
         )
-        delegate.fetchLibrary = {
+        delegate.fetchLibrary = { _ in
             let url = Bundle.main.resourceURL!.appendingPathComponent("web/library.json")
             return try String(contentsOf: url, encoding: .utf8)
                 .replacingOccurrences(of: "Panasonic AW-UE40", with: "Camera sincronizzata")

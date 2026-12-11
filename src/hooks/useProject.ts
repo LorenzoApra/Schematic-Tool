@@ -9,6 +9,7 @@ import {
   applySharedLibrary,
   getSharedLibrary,
   refreshSharedLibrary,
+  LibraryFormatError,
 } from '../lib/library'
 
 interface History {
@@ -76,16 +77,18 @@ export function useProject() {
   }))
   const state = history.present
   const [libraryStatus, setLibraryStatus] = useState<
-    'checking' | 'updated' | 'offline'
+    'checking' | 'updated' | 'offline' | 'invalid'
   >('checking')
-  const refreshLibrary = useCallback(async () => {
+  const refreshLibrary = useCallback(async (fresh = false) => {
     setLibraryStatus('checking')
     try {
-      const library = await refreshSharedLibrary()
+      const library = await refreshSharedLibrary(fresh)
       dispatch({ type: 'library', library })
       setLibraryStatus('updated')
-    } catch {
-      setLibraryStatus('offline')
+    } catch (error) {
+      setLibraryStatus(
+        error instanceof LibraryFormatError ? 'invalid' : 'offline',
+      )
     }
   }, [])
   useEffect(() => {

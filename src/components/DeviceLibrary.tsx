@@ -19,7 +19,7 @@ interface DeviceLibraryProps {
   onClose: () => void
   categories: DeviceCategory[]
   devices: DeviceDefinition[]
-  syncStatus: 'checking' | 'updated' | 'offline'
+  syncStatus: 'checking' | 'updated' | 'offline' | 'invalid'
   onRefreshLibrary: () => void
   onAddDevice: (deviceId: string) => void
   onCreateCategory: (label: string) => boolean
@@ -339,7 +339,9 @@ export function DeviceLibrary({
             ? 'Aggiornamento libreria…'
             : syncStatus === 'updated'
               ? 'Libreria condivisa aggiornata'
-              : 'Libreria offline · ultima copia disponibile'}
+              : syncStatus === 'invalid'
+                ? 'Libreria non aggiornata · il file JSON su GitHub non è valido'
+                : 'Libreria offline · ultima copia disponibile'}
         </p>
         <p>
           Fai clic per aggiungere.

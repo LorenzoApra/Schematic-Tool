@@ -56,8 +56,8 @@ Il workflow `.github/workflows/release-macos.yml` compila e collauda il pacchett
 Esempio per la versione corrente, dopo aver committato e inviato le modifiche:
 
 ```sh
-git tag v0.2.3
-git push origin v0.2.3
+git tag v0.2.4
+git push origin v0.2.4
 ```
 
 La pubblicazione del sito resta affidata al workflow GitHub Pages esistente, con push su `master`. Non serve includere il ZIP nel sito o nel repository.
