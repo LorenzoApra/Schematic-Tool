@@ -1098,8 +1098,8 @@
       "outputs": []
     },
     {
-      "id": "BMD-Smartwiew-4K",
-      "name": "Multiview Monitor",
+      "id": "BMD-Smartview-4K",
+      "name": "Smartview 4K",
       "category": "monitor-video",
       "inputs": [
         {
